@@ -128,7 +128,7 @@ export function SiteHeader() {
             : "-translate-y-28 opacity-0"
         }`}
       >
-        <div className="pointer-events-auto mx-auto max-w-7xl rounded-full bg-gradient-to-b from-white/[0.15] via-primary/[0.22] to-[#0c2207]/55 backdrop-blur-2xl border border-white/25 shadow-[inset_0_1px_1px_rgba(255,255,255,0.32),0_12px_40px_rgba(0,0,0,0.4)] px-3 sm:px-5 h-14 sm:h-16 flex items-center justify-between gap-4">
+        <div className="pointer-events-auto mx-auto max-w-7xl rounded-full bg-white/[0.08] backdrop-blur-2xl border border-white/20 shadow-[0_8px_32px_rgba(0,0,0,0.28)] px-3 sm:px-5 h-14 sm:h-16 flex items-center justify-between gap-4">
           {/* Brand */}
           <Link
             href="/"
