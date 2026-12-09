@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { MessageCircle, Send, X, Bot } from "lucide-react";
 
 interface ChatMessage {
@@ -56,8 +57,15 @@ export function VillageAssistant() {
 
   return (
     <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end">
-      {open && (
-        <div className="mb-3 w-[calc(100vw-2rem)] sm:w-[360px] rounded-3xl bg-[#0c2207]/85 backdrop-blur-2xl border border-white/15 shadow-2xl overflow-hidden flex flex-col">
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0, y: 12, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 12, scale: 0.96 }}
+            transition={{ duration: 0.2, ease: "easeOut" }}
+            className="mb-3 w-[calc(100vw-2rem)] sm:w-[360px] rounded-3xl bg-[#0c2207]/90 backdrop-blur-2xl border border-white/15 shadow-2xl overflow-hidden flex flex-col"
+          >
           <div className="bg-primary/60 border-b border-white/15 px-4 py-3 text-white flex items-center justify-between">
             <div className="flex items-center gap-2.5">
               <div className="flex h-8 w-8 items-center justify-center rounded-full bg-secondary text-[#0c2207]">
@@ -138,8 +146,9 @@ export function VillageAssistant() {
               <Send className="h-3.5 w-3.5" />
             </button>
           </form>
-        </div>
-      )}
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <button
         type="button"

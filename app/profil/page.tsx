@@ -37,7 +37,7 @@ export default function ProfilPage() {
           <div className="lg:col-span-8 space-y-6">
             <div>
               <h2 className="text-2xl font-bold text-white">
-                Sambutan & Selayang Pandang
+                Sambutan Kepala Desa
               </h2>
               <p className="mt-3 text-sm sm:text-base text-muted leading-relaxed">
                 {villageInfo.kades.message}
@@ -103,7 +103,7 @@ export default function ProfilPage() {
           <div>
             <h2 className="text-2xl font-bold text-white inline-flex items-center gap-2">
               <Users className="h-6 w-6 text-secondary" />
-              Perangkat Desa & SOTK
+              Perangkat Desa Nanggewer
             </h2>
             <p className="mt-2 text-sm text-muted">
               Susunan Organisasi dan Tata Kerja Pemerintah {villageInfo.name}.
@@ -192,7 +192,7 @@ export default function ProfilPage() {
                   </div>
                   <div className="p-5">
                     <span className="text-xs font-semibold text-secondary">
-                      {spot.category} • {spot.location}
+                      {spot.category}, {spot.location}
                     </span>
                     <h3 className="mt-1 font-bold text-white">{spot.name}</h3>
                     <p className="mt-2 text-xs text-muted leading-relaxed">

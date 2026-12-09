@@ -202,7 +202,7 @@ export default function LayananPage() {
 
                 <div>
                   <label className="block text-xs font-semibold text-white/90 mb-1.5">
-                    Keperluan / Keterangan Tambahan
+                    Keterangan Keperluan
                   </label>
                   <textarea
                     rows={3}

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { motion } from "framer-motion";
 import { Calendar, ArrowRight } from "lucide-react";
 import { newsItems, type NewsItem } from "../data/desa";
 
@@ -69,7 +70,13 @@ export function NewsSection() {
         </div>
 
         {lead && (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <motion.div
+            key={selectedCategory}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.3 }}
+            className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
+          >
             {/* Lead Article Glass Card */}
             <article className="lg:col-span-7 group glass-card rounded-3xl overflow-hidden">
               <Link href={`/berita#${lead.slug}`} className="block">
@@ -135,7 +142,7 @@ export function NewsSection() {
                 </article>
               ))}
             </div>
-          </div>
+          </motion.div>
         )}
       </div>
     </section>

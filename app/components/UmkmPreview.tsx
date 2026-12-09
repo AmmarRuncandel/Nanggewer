@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, X, Phone } from "lucide-react";
 import { umkmItems, type UmkmItem } from "../data/desa";
 
@@ -74,69 +75,81 @@ export function UmkmPreview() {
       </div>
 
       {/* Glass Modal */}
-      {selected && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="umkm-modal-title"
-        >
-          <div className="w-full max-w-lg rounded-3xl glass-card-strong overflow-hidden shadow-2xl max-h-[90vh] overflow-y-auto">
-            <div className="relative aspect-[16/10]">
-              <img
-                src={selected.image}
-                alt={selected.name}
-                className="h-full w-full object-cover"
-              />
-              <button
-                type="button"
-                onClick={() => setSelected(null)}
-                className="absolute top-3 right-3 rounded-full bg-black/65 p-2 text-white hover:bg-black/85"
-                aria-label="Tutup modal"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-            <div className="p-6">
-              <span className="text-xs font-semibold text-secondary">
-                {selected.category}
-              </span>
-              <h3
-                id="umkm-modal-title"
-                className="mt-1 text-xl font-bold text-white"
-              >
-                {selected.name}
-              </h3>
-              <p className="text-sm text-muted mt-0.5">{selected.seller}</p>
-              <p className="mt-4 text-sm text-white/85 leading-relaxed">
-                {selected.description}
-              </p>
-              <div className="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl bg-white/5 p-4 border border-white/10">
-                <div>
-                  <span className="text-xs text-muted">Harga Produk</span>
-                  <p className="text-lg font-bold text-secondary font-mono">
-                    {selected.price}{" "}
-                    <span className="text-xs font-sans font-normal text-muted">
-                      / {selected.unit}
-                    </span>
-                  </p>
-                </div>
-                <a
-                  href={`https://wa.me/${selected.phone}?text=${encodeURIComponent(
-                    `Halo, saya tertarik memesan ${selected.name} dari Lapak Desa Nanggewer.`
-                  )}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-primary hover:bg-primary-light px-5 py-2.5 text-sm font-semibold text-white ring-1 ring-secondary/50 transition-colors"
+      <AnimatePresence>
+        {selected && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="umkm-modal-title"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96, y: 10 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 10 }}
+              transition={{ duration: 0.22, ease: "easeOut" }}
+              className="w-full max-w-lg rounded-3xl glass-card-strong overflow-hidden shadow-2xl max-h-[90vh] overflow-y-auto"
+            >
+              <div className="relative aspect-[16/10]">
+                <img
+                  src={selected.image}
+                  alt={selected.name}
+                  className="h-full w-full object-cover"
+                />
+                <button
+                  type="button"
+                  onClick={() => setSelected(null)}
+                  className="absolute top-3 right-3 rounded-full bg-black/65 p-2 text-white hover:bg-black/85"
+                  aria-label="Tutup modal"
                 >
-                  <Phone className="h-4 w-4 text-secondary" />
-                  Pesan via WhatsApp
-                </a>
+                  <X className="h-4 w-4" />
+                </button>
               </div>
-            </div>
-          </div>
-        </div>
-      )}
+              <div className="p-6">
+                <span className="text-xs font-semibold text-secondary">
+                  {selected.category}
+                </span>
+                <h3
+                  id="umkm-modal-title"
+                  className="mt-1 text-xl font-bold text-white"
+                >
+                  {selected.name}
+                </h3>
+                <p className="text-sm text-muted mt-0.5">{selected.seller}</p>
+                <p className="mt-4 text-sm text-white/85 leading-relaxed">
+                  {selected.description}
+                </p>
+                <div className="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl bg-white/5 p-4 border border-white/10">
+                  <div>
+                    <span className="text-xs text-muted">Harga Produk</span>
+                    <p className="text-lg font-bold text-secondary font-mono">
+                      {selected.price}{" "}
+                      <span className="text-xs font-sans font-normal text-muted">
+                        per {selected.unit}
+                      </span>
+                    </p>
+                  </div>
+                  <a
+                    href={`https://wa.me/${selected.phone}?text=${encodeURIComponent(
+                      `Halo, saya tertarik memesan ${selected.name} dari Lapak Desa Nanggewer.`
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 rounded-full bg-primary hover:bg-primary-light px-5 py-2.5 text-sm font-semibold text-white ring-1 ring-secondary/50 transition-colors"
+                  >
+                    <Phone className="h-4 w-4 text-secondary" />
+                    Pesan via WhatsApp
+                  </a>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

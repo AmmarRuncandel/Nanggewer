@@ -15,6 +15,7 @@ import {
   formatRupiah,
 } from "./data/desa";
 import { HeroSlider } from "./components/HeroSlider";
+import { FadeIn } from "./components/FadeIn";
 import { NewsSection } from "./components/NewsSection";
 import { UmkmPreview } from "./components/UmkmPreview";
 
@@ -34,6 +35,7 @@ export default function HomePage() {
       <HeroSlider />
 
       {/* SAMBUTAN KEPALA DESA */}
+      <FadeIn>
       <section className="py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
@@ -51,7 +53,7 @@ export default function HomePage() {
                     {villageInfo.kades.name}
                   </p>
                   <p className="text-xs text-secondary mt-0.5">
-                    {villageInfo.kades.role} • {villageInfo.kades.period}
+                    {villageInfo.kades.role}, {villageInfo.kades.period}
                   </p>
                 </div>
               </div>
@@ -103,7 +105,7 @@ export default function HomePage() {
                   href="/profil"
                   className="inline-flex items-center gap-2 text-sm font-semibold text-secondary hover:underline"
                 >
-                  Profil Lengkap & Perangkat Desa
+                  Profil Lengkap Pemerintah Desa
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>
@@ -111,8 +113,10 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      </FadeIn>
 
       {/* DATA PENDUDUK & APBDES */}
+      <FadeIn>
       <section className="py-16 lg:py-20 border-y border-white/10 bg-primary/10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
@@ -247,14 +251,20 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      </FadeIn>
 
       {/* BERITA & AGENDA */}
-      <NewsSection />
+      <FadeIn>
+        <NewsSection />
+      </FadeIn>
 
       {/* LAPAK UMKM */}
-      <UmkmPreview />
+      <FadeIn>
+        <UmkmPreview />
+      </FadeIn>
 
       {/* POTENSI WISATA */}
+      <FadeIn>
       <section className="py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
@@ -316,8 +326,10 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      </FadeIn>
 
       {/* PETA LOKASI & CTA */}
+      <FadeIn>
       <section className="py-14 lg:py-16 border-t border-white/10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="glass-card rounded-3xl p-6 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -383,6 +395,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      </FadeIn>
     </div>
   );
 }

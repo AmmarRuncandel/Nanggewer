@@ -61,79 +61,96 @@ export interface ProjectItem {
 
 export interface HeroSlide {
   id: string;
-  badge: string;
+  location?: string;
   title: string;
   description: string;
   ctaLabel: string;
   ctaHref: string;
   secondaryLabel: string;
   secondaryHref: string;
+  highlights?: string[];
   image: string;
 }
 
 export const heroSlides: HeroSlide[] = [
   {
     id: "beranda",
-    badge: "Kecamatan Cikatomas, Kabupaten Tasikmalaya",
+    location: "Kecamatan Cikatomas, Kabupaten Tasikmalaya",
     title: "Portal Resmi Pemerintah Desa Nanggewer",
     description:
-      "Pusat informasi publik, keterbukaan anggaran APBDes, statistik kependudukan, serta layanan administrasi warga yang cepat dan mudah diakses.",
+      "Pusat informasi publik, laporan anggaran desa, data kependudukan, dan layanan administrasi warga dalam satu portal.",
     ctaLabel: "Ajukan Surat Mandiri",
     ctaHref: "/layanan#surat-mandiri",
-    secondaryLabel: "Transparansi APBDes",
+    secondaryLabel: "Lihat APBDes",
     secondaryHref: "/transparansi",
     image:
       "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1800&q=80",
   },
   {
     id: "layanan-surat",
-    badge: "Fitur 01 • Layanan Administrasi Online",
-    title: "Pengajuan Surat Keterangan Mandiri Tanpa Antre",
+    title: "Layanan Surat Mandiri",
     description:
-      "Warga dapat mengajukan Surat Domisili, SKU, SKTM, dan Pengantar SKCK dari rumah cukup dengan NIK dan nomor WhatsApp aktif.",
+      "Ajukan surat keterangan domisili, usaha, tidak mampu, hingga pengantar SKCK langsung dari ponsel tanpa perlu antre di kantor desa.",
     ctaLabel: "Buat Surat Sekarang",
     ctaHref: "/layanan#surat-mandiri",
     secondaryLabel: "Cek Tagihan PBB",
     secondaryHref: "/layanan#cek-pbb",
+    highlights: [
+      "Cukup siapkan NIK 16 digit dan nomor WhatsApp aktif.",
+      "Petugas pelayanan memverifikasi permohonan maksimal 1x24 jam kerja.",
+      "Nomor registrasi langsung terbit setelah formulir dikirim.",
+    ],
     image:
       "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1800&q=80",
   },
   {
     id: "transparansi-apbdes",
-    badge: "Fitur 02 • Keterbukaan Informasi Publik",
-    title: "Transparansi APBDes & Realisasi Pembangunan Desa",
+    title: "Transparansi Anggaran Desa",
     description:
-      "Pantau langsung rincian pendapatan, realisasi belanja desa tahun 2026, progres pembangunan fisik dusun, hingga produk hukum desa.",
+      "Warga dapat memantau langsung sumber pendapatan desa, rincian belanja setiap bidang, progres proyek fisik, serta peraturan desa yang berlaku.",
     ctaLabel: "Lihat APBDes 2026",
     ctaHref: "/transparansi",
-    secondaryLabel: "Produk Hukum Desa",
+    secondaryLabel: "Produk Hukum",
     secondaryHref: "/transparansi#produk-hukum",
+    highlights: [
+      "Rincian Dana Desa, Alokasi Dana Desa, dan Pendapatan Asli Desa.",
+      "Laporan serapan anggaran dan progres pembangunan tiap dusun.",
+      "Arsip Peraturan Desa dan Keputusan Kepala Desa terbuka untuk warga.",
+    ],
     image:
       "https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=1800&q=80",
   },
   {
     id: "lapak-umkm",
-    badge: "Fitur 03 • Ekonomi Kerakyatan BUMDes",
-    title: "Lapak Desa & Produk Unggulan UMKM Nanggewer",
+    title: "Lapak UMKM Warga Nanggewer",
     description:
-      "Temukan gula aren organik, kopi robusta gunung, beras pandan wangi, hingga kerajinan anyaman bambu karya warga dan pesan via WhatsApp.",
+      "Etalase digital hasil bumi dan kerajinan warga binaan BUMDes, mulai dari gula aren organik, kopi gunung, beras pandan wangi, hingga anyaman bambu.",
     ctaLabel: "Kunjungi Lapak Desa",
     ctaHref: "/layanan#lapak-umkm",
-    secondaryLabel: "Potensi Wisata Desa",
+    secondaryLabel: "Potensi Wisata",
     secondaryHref: "/profil#potensi",
+    highlights: [
+      "Produk langsung dari petani dan pengrajin lima dusun.",
+      "Pemesanan terhubung langsung ke WhatsApp penjual.",
+      "Mendukung perputaran ekonomi warga dan unit usaha BUMDes.",
+    ],
     image:
       "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1800&q=80",
   },
   {
     id: "pengaduan-warga",
-    badge: "Fitur 04 • Partisipasi & Aspirasi Masyarakat",
-    title: "Layanan Pengaduan & Aspirasi Warga Terpantau",
+    title: "Pengaduan dan Aspirasi Warga",
     description:
-      "Sampaikan laporan kendala fasilitas umum, saran pembangunan, atau keluhan pelayanan secara langsung lengkap dengan kode tiket pelacakan.",
+      "Sampaikan laporan kondisi jalan, irigasi, kebersihan lingkungan, atau saran pembangunan langsung kepada pemerintah desa dengan kode tiket pelacakan.",
     ctaLabel: "Kirim Pengaduan",
     ctaHref: "/layanan#pengaduan",
-    secondaryLabel: "Profil Pemerintah Desa",
+    secondaryLabel: "Profil Desa",
     secondaryHref: "/profil",
+    highlights: [
+      "Setiap laporan mendapatkan kode tiket unik untuk pelacakan.",
+      "Diteruskan langsung ke kepala seksi sesuai bidang aduan.",
+      "Terbuka untuk seluruh warga di lima dusun Desa Nanggewer.",
+    ],
     image:
       "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1800&q=80",
   },

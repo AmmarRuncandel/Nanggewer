@@ -153,7 +153,7 @@ export default function PendudukPage() {
 
           <div className="glass-card rounded-3xl p-6">
             <h2 className="text-lg font-bold text-white mb-5">
-              Mata Pencaharian / Pekerjaan
+              Mata Pencaharian Warga
             </h2>
             <div className="space-y-3.5">
               {populationStats.byOccupation.map((occ) => {
