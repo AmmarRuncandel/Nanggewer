@@ -25,47 +25,110 @@ const navLinks = [
   { href: "/layanan", label: "Layanan & UMKM" },
 ];
 
+const IDLE_HIDE_DELAY_MS = 3500;
+const TOP_THRESHOLD_PX = 72;
+
 export function SiteHeader() {
   const pathname = usePathname();
+  const [prevPathname, setPrevPathname] = useState(pathname);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [visible, setVisible] = useState(true);
+  const [isHovering, setIsHovering] = useState(false);
   const lastScrollY = useRef(0);
+  const idleTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  if (pathname !== prevPathname) {
+    setPrevPathname(pathname);
+    setVisible(true);
+    setMobileOpen(false);
+  }
+
+  const clearIdleTimer = () => {
+    if (idleTimerRef.current) {
+      clearTimeout(idleTimerRef.current);
+      idleTimerRef.current = null;
+    }
+  };
+
+  // Reset scroll tracking reference when pathname changes
   useEffect(() => {
+    lastScrollY.current = typeof window !== "undefined" ? window.scrollY : 0;
+  }, [pathname]);
+
+  // Handle scroll direction + idle auto-hide timer when scrolled away from top
+  useEffect(() => {
+    const scheduleIdleHide = () => {
+      clearIdleTimer();
+      if (
+        typeof window !== "undefined" &&
+        window.scrollY > TOP_THRESHOLD_PX &&
+        !mobileOpen &&
+        !isHovering
+      ) {
+        idleTimerRef.current = setTimeout(() => {
+          if (window.scrollY > TOP_THRESHOLD_PX && !mobileOpen && !isHovering) {
+            setVisible(false);
+          }
+        }, IDLE_HIDE_DELAY_MS);
+      }
+    };
+
     const handleScroll = () => {
       const currentY = window.scrollY;
 
       if (mobileOpen) {
         setVisible(true);
+        clearIdleTimer();
         lastScrollY.current = currentY;
         return;
       }
 
-      if (currentY <= 72) {
+      if (currentY <= TOP_THRESHOLD_PX) {
+        // At top of page: always visible, never auto-hide
         setVisible(true);
+        clearIdleTimer();
       } else if (currentY > lastScrollY.current + 6) {
+        // Scrolling down: hide immediately
         setVisible(false);
+        clearIdleTimer();
       } else if (currentY < lastScrollY.current - 6) {
+        // Scrolling up: show and start idle auto-hide countdown
         setVisible(true);
+        scheduleIdleHide();
+      } else if (visible) {
+        // Any small scroll while visible refreshes the idle timer
+        scheduleIdleHide();
       }
 
       lastScrollY.current = currentY;
     };
 
+    // Start/clear idle timer if visibility or hover state changes
+    if (visible) {
+      scheduleIdleHide();
+    } else {
+      clearIdleTimer();
+    }
+
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [mobileOpen]);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      clearIdleTimer();
+    };
+  }, [mobileOpen, isHovering, visible]);
 
   return (
     <>
       <header
+        onMouseEnter={() => setIsHovering(true)}
+        onMouseLeave={() => setIsHovering(false)}
         className={`fixed top-3 sm:top-4 inset-x-0 z-50 px-3 sm:px-6 pointer-events-none transition-all duration-300 ease-out ${
           visible
             ? "translate-y-0 opacity-100"
             : "-translate-y-28 opacity-0"
         }`}
       >
-        <div className="pointer-events-auto mx-auto max-w-7xl rounded-full bg-[#0c2207]/70 backdrop-blur-xl border border-white/15 shadow-[0_10px_35px_rgba(0,0,0,0.4)] px-3 sm:px-5 h-14 sm:h-16 flex items-center justify-between gap-4">
+        <div className="pointer-events-auto mx-auto max-w-7xl rounded-full bg-gradient-to-b from-white/[0.15] via-primary/[0.22] to-[#0c2207]/55 backdrop-blur-2xl border border-white/25 shadow-[inset_0_1px_1px_rgba(255,255,255,0.32),0_12px_40px_rgba(0,0,0,0.4)] px-3 sm:px-5 h-14 sm:h-16 flex items-center justify-between gap-4">
           {/* Brand */}
           <Link
             href="/"
@@ -98,7 +161,7 @@ export function SiteHeader() {
             </span>
           </Link>
 
-          {/* Desktop Navigation (center, matching reference pill & active underline) */}
+          {/* Desktop Navigation */}
           <nav
             className="hidden lg:flex items-center gap-1"
             aria-label="Navigasi Utama"
@@ -189,7 +252,7 @@ export function SiteHeader() {
         </div>
       </header>
 
-      {/* Mobile Floating Glass Overlay Menu (overlays UI, never pushes page) */}
+      {/* Mobile Floating Glass Overlay Menu */}
       <AnimatePresence>
         {mobileOpen && (
           <>
