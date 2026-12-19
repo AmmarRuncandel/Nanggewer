@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Situs Desa Nanggewer
 
-## Getting Started
+Situs resmi Desa Nanggewer, Kecamatan Pagerageung, Kabupaten Tasikmalaya. Dibangun dengan Next.js 16, Tailwind CSS 4, Framer Motion, dan Supabase.
 
-First, run the development server:
+## Menjalankan
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Buka http://localhost:3000. Tanpa kunci Supabase, situs memakai data bawaan dari dokumen desa, dan halaman admin hanya bisa dilihat.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Menyambungkan Supabase
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Salin `.env.example` menjadi `.env.local`, lalu isi dua nilai dari Supabase > Project Settings > API Keys.
+2. Di SQL Editor Supabase, jalankan berurutan:
+   - `db/01_schema.sql` untuk tabel, hak akses, fungsi, dan penyimpanan foto
+   - `db/02_seed.sql` untuk data awal desa
+   - `db/04_wisata_liputan.sql` hanya bila database dibuat sebelum 18 Desember 2026
+3. Buat akun petugas di Authentication > Users > Add user, centang "Auto Confirm User".
+4. Ganti `GANTI_DENGAN_EMAIL_ADMIN` di `db/03_admin.sql` dengan email akun itu, lalu jalankan.
+5. Matikan pendaftaran umum di Authentication > Sign In / Providers ("Allow new users to sign up").
+6. Jalankan ulang server.
 
-## Learn More
+Saat dipasang di hosting, isi dua variabel yang sama di pengaturan environment, lalu build ulang.
 
-To learn more about Next.js, take a look at the following resources:
+Kedua berkas aman dijalankan ulang dan tidak menimpa perubahan dari admin. Namun `02_seed.sql` memunculkan lagi data awal yang sudah dihapus.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Halaman admin
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Buka `/nanggewer` di akhir alamat situs. Tidak ada tautan ke halaman ini dari situs, tetapi pengamannya adalah login dan Row Level Security, bukan alamatnya.
 
-## Deploy on Vercel
+Perubahan yang disimpan langsung tampil di situs.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Susunan folder
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Folder | Isi |
+| --- | --- |
+| `app/(situs)` | Halaman untuk warga |
+| `app/nanggewer` | Halaman admin |
+| `components/situs`, `components/admin`, `components/ui` | Komponen tampilan |
+| `lib/data` | Tipe data, data bawaan, dan pembacaan data publik |
+| `lib/admin/menu.ts` | Definisi semua menu admin: kolom, isian, dan aturannya |
+| `lib/layanan` | Aksi formulir warga |
+| `db` | SQL untuk Supabase |
+| `public/contoh`, `lib/foto-contoh.ts` | Foto contoh berlisensi bebas beserta kreditnya |
+| `desa` | Dokumen sumber, tidak ikut Git karena memuat NIK warga |
+
+Bila `lib/data/bawaan.ts` diubah, buat ulang data awal dengan `npm run db:seed`.

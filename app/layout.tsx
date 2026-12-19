@@ -1,26 +1,28 @@
-import type { Metadata } from "next";
-import { MotionConfig } from "framer-motion";
+import type { Metadata, Viewport } from "next";
+import { Gabarito, Hanken_Grotesk } from "next/font/google";
+import { Gerak } from "@/components/ui/Gerak";
 import "./globals.css";
-import { SiteHeader } from "./components/SiteHeader";
-import { SiteFooter } from "./components/SiteFooter";
-import { VillageAssistant } from "./components/VillageAssistant";
+
+const gabarito = Gabarito({ subsets: ["latin"], variable: "--font-gabarito" });
+const hanken = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-hanken" });
 
 export const metadata: Metadata = {
-  title: "Portal Resmi Desa Nanggewer | Layanan Mandiri Warga",
+  title: {
+    default: "Desa Nanggewer, Kecamatan Pagerageung, Tasikmalaya",
+    template: "%s | Desa Nanggewer",
+  },
   description:
-    "Website resmi Pemerintah Desa Nanggewer. Pusat informasi desa, transparansi APBDes, statistik kependudukan, lapak UMKM, dan layanan administrasi warga.",
+    "Situs resmi Pemerintah Desa Nanggewer, Kecamatan Pagerageung, Kabupaten Tasikmalaya: layanan surat, pengaduan, data penduduk, pemerintahan, dan potensi desa.",
+  icons: { icon: "/desa/lambang.png" },
 };
+
+export const viewport: Viewport = { themeColor: "#f5f3e8" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="id" className="h-full antialiased">
-      <body className="min-h-full flex flex-col bg-background text-foreground selection:bg-secondary/40 selection:text-foreground">
-        <MotionConfig reducedMotion="user">
-          <SiteHeader />
-          <main className="flex-1">{children}</main>
-          <SiteFooter />
-          <VillageAssistant />
-        </MotionConfig>
+    <html lang="id" data-scroll-behavior="smooth" className={`${gabarito.variable} ${hanken.variable} antialiased`}>
+      <body className="flex min-h-dvh flex-col">
+        <Gerak>{children}</Gerak>
       </body>
     </html>
   );
