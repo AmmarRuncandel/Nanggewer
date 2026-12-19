@@ -47,15 +47,22 @@ export default async function Beranda() {
         foto={foto}
       />
 
-      <section aria-label="Layanan warga" className="bg-hutan text-tulang">
-        <ul className="wadah grid divide-y divide-tulang/15 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+      <section aria-labelledby="judul-layanan" className="relative bg-hutan text-tulang">
+        {/* Tepi atas bergelombang, meneruskan bentuk petak sawah di atasnya. */}
+        <svg viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden className="pointer-events-none absolute inset-x-0 bottom-full z-10 h-5 w-full translate-y-px md:h-8">
+          <path d="M0 30C180 4 380 2 600 22S1040 48 1440 12V48H0Z" className="fill-hutan" />
+        </svg>
+        <h2 id="judul-layanan" className="sr-only">Layanan warga</h2>
+        <ul className="wadah flex flex-col gap-5 pt-5 pb-10 sm:grid sm:grid-cols-2 lg:flex lg:flex-row lg:justify-between">
           {layanan.map(({ href, Ikon, judul, isi }) => (
             <li key={href}>
-              <Link href={href} className="group flex h-full items-start gap-4 py-6 sm:py-8 lg:px-6">
-                <Ikon aria-hidden className="mt-0.5 size-6 shrink-0 text-padi" />
+              <Link href={href} className="group flex items-center gap-3.5 rounded-full">
+                <span className="grid size-12 shrink-0 place-items-center rounded-full bg-tulang/10 text-padi transition-colors group-hover:bg-padi group-hover:text-hutan">
+                  <Ikon aria-hidden className="size-5" />
+                </span>
                 <span>
-                  <span className="block font-judul text-xl font-semibold group-hover:text-padi">{judul}</span>
-                  <span className="mt-1 block text-tulang/75">{isi}</span>
+                  <span className="block font-judul text-lg font-semibold group-hover:text-padi">{judul}</span>
+                  <span className="block text-sm text-tulang/75">{isi}</span>
                 </span>
               </Link>
             </li>

@@ -2,7 +2,6 @@
 
 import { AnimatePresence, animate, motion, useInView, useReducedMotion } from "framer-motion";
 import Image from "next/image";
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { Dusun } from "@/lib/data/tipe";
 import { angka } from "@/lib/format";
@@ -43,9 +42,9 @@ const sungai = (() => {
 const baris = [
   { dasar: 168, fase: 0.4, tinggi: 15, warna: "#c6d9a0", gelap: false, kiri: "44%", kiriPonsel: "40%" },
   { dasar: 232, fase: 2.1, tinggi: 17, warna: "#9cc073", gelap: false, kiri: "26%", kiriPonsel: "8%" },
-  { dasar: 300, fase: 3.6, tinggi: 18, warna: "#639a4d", gelap: false, kiri: "80%", kiriPonsel: "70%" },
-  { dasar: 370, fase: 5.2, tinggi: 18, warna: "#37783f", gelap: true, kiri: "16%", kiriPonsel: "10%" },
-  { dasar: 444, fase: 0.9, tinggi: 16, warna: "#1f5730", gelap: true, kiri: "72%", kiriPonsel: "66%" },
+  { dasar: 300, fase: 3.6, tinggi: 18, warna: "#639a4d", gelap: false, kiri: "80%", kiriPonsel: "52%" },
+  { dasar: 370, fase: 5.2, tinggi: 18, warna: "#37783f", gelap: true, kiri: "16%", kiriPonsel: "5%" },
+  { dasar: 444, fase: 0.9, tinggi: 16, warna: "#1f5730", gelap: true, kiri: "72%", kiriPonsel: "32%" },
 ];
 
 function Identitas({ k, foto }: { k: Dusun; foto: string | null | undefined }) {
@@ -129,27 +128,26 @@ export function HeroKampung({ nama, motto, artiMotto, lokasi, dusun, foto }: Pro
     ? aktif.luas_pemukiman + aktif.luas_sawah + aktif.luas_kebun_hutan + aktif.luas_fasilitas
     : 0;
 
+  // Teks dan kartu boleh menimpa gunung bayangan, tetapi tidak petak kampung yang bergaris.
   return (
-    <section ref={hero} className="relative overflow-hidden">
-      <div className="wadah pointer-events-none relative z-10 grid items-end gap-8 pt-10 md:pt-14 lg:grid-cols-[1fr_22rem]">
+    <section ref={hero} className="relative flex min-h-[calc(104svh-4rem)] flex-col overflow-hidden md:min-h-[calc(104svh-4.5rem)]">
+      <div className="wadah pointer-events-none relative z-10 grid items-center gap-3 pt-5 md:grid-cols-[minmax(0,39rem)_19rem] md:gap-8 md:pt-[min(7svh,4.5rem)] lg:gap-14">
         <div className="pointer-events-auto">
-          <h1 className="text-[clamp(2.9rem,1.6rem+6vw,6rem)] font-bold leading-[0.95] text-hutan">{nama}</h1>
-          <p className="mt-5 max-w-xl text-lg md:text-xl">
-            Lima kampung di kaki Gunung Cakrabuana, {lokasi}. Semboyannya{" "}
-            <strong className="font-semibold text-daun-tua">{motto}</strong>
-            {artiMotto && <>, {artiMotto.charAt(0).toLowerCase() + artiMotto.slice(1)}</>}.
+          <h1 className="text-[clamp(2.5rem,min(0.9rem+5.6vw,12.5svh),5.75rem)] md:whitespace-nowrap md:text-[clamp(3rem,min(6vw,11svh),5.25rem)] font-bold leading-[0.95] text-hutan">{nama}</h1>
+          <p className="mt-3 text-base leading-snug md:mt-4 md:text-lg xl:text-xl xl:leading-normal md:[@media(max-height:720px)]:text-base">
+            Satu desa dengan lima kampung di kaki Gunung Cakrabuana, {lokasi}. <span className="max-sm:hidden">
+              Semboyannya <strong className="font-semibold text-daun-tua">{motto}</strong>
+              {artiMotto && <>, {artiMotto.charAt(0).toLowerCase() + artiMotto.slice(1)}</>}.
+            </span>
           </p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <Link href="/layanan#surat" className="tombol tombol-utama">Ajukan surat</Link>
-            <Link href="/layanan#lacak" className="tombol tombol-garis">Lacak permohonan</Link>
-          </div>
+          <h2 className="mt-3 text-xl md:mt-5 md:text-2xl xl:text-3xl md:[@media(max-height:720px)]:mt-3 md:[@media(max-height:720px)]:text-xl max-md:[@media(max-height:820px)]:hidden">Lima kampung di {nama}</h2>
         </div>
 
         {aktif && (
           <div
             {...tahan}
             aria-live={dipilihSendiri ? "polite" : "off"}
-            className="pointer-events-auto rounded-panel border border-garis bg-gading p-5"
+            className="pointer-events-auto rounded-panel border border-garis bg-gading p-3.5 md:p-4"
           >
             <div className="grid">
               {/* Salinan tak terlihat menjaga tinggi kartu tetap sama saat kampung berganti. */}
@@ -171,7 +169,8 @@ export function HeroKampung({ nama, motto, artiMotto, lokasi, dusun, foto }: Pro
                 </motion.div>
               </AnimatePresence>
             </div>
-            <dl className="mt-4 grid grid-cols-3 gap-3 border-t border-garis pt-4">
+            <p className="mt-2.5 border-t border-garis pt-2 text-sm font-medium text-daun-tua md:mt-3 md:pt-2.5 max-md:[@media(max-height:820px)]:hidden">Bagian dari {nama}</p>
+            <dl className="mt-2 grid grid-cols-3 gap-3">
               {(
                 [
                   ["Jiwa", aktif.laki + aktif.perempuan],
@@ -181,18 +180,17 @@ export function HeroKampung({ nama, motto, artiMotto, lokasi, dusun, foto }: Pro
               ).map(([label, n]) => (
                 <div key={label} className="flex flex-col-reverse">
                   <dt className="text-sm text-lumut">{label}</dt>
-                  <dd className="font-judul text-2xl font-semibold tabular-nums">
+                  <dd className="font-judul text-xl font-semibold tabular-nums">
                     <Angka nilai={n} />
                   </dd>
                 </div>
               ))}
             </dl>
-            <p className="mt-3 text-sm text-lumut">Pilih kampung pada gambar untuk melihat datanya.</p>
           </div>
         )}
       </div>
 
-      <div className="relative -mt-6 h-[25rem] md:-mt-20 md:h-[32rem]">
+      <div className="relative -mt-6 min-h-[13rem] flex-1 md:-mt-[15svh] md:min-h-[14rem]">
         <svg viewBox={`0 0 ${L} ${T}`} preserveAspectRatio="none" className="absolute inset-0 size-full" aria-hidden>
           <defs>
             <clipPath id="alir">
@@ -253,12 +251,13 @@ export function HeroKampung({ nama, motto, artiMotto, lokasi, dusun, foto }: Pro
               {...tahan}
               style={
                 {
-                  top: `${((b.dasar + 22) / T) * 100}%`,
+                  // Nama terbawah tidak boleh terpotong saat gambarnya pendek.
+                  top: `min(${((b.dasar + 22) / T) * 100}%, calc(100% - 2.75rem - 4svh))`,
                   "--kiri": b.kiri,
                   "--kiri-ponsel": b.kiriPonsel,
                 } as React.CSSProperties
               }
-              className={`absolute left-(--kiri-ponsel) rounded-lg px-2.5 py-1 font-judul text-lg font-semibold underline-offset-4 hover:underline md:left-(--kiri) md:text-2xl ${
+              className={`absolute left-(--kiri-ponsel) rounded-lg px-1.5 py-0.5 font-judul text-base font-semibold underline-offset-4 hover:underline md:left-(--kiri) md:px-2.5 md:py-1 md:text-2xl ${
                 pilih !== i && b.gelap ? "text-tulang" : "text-hutan"
               }`}
             >
