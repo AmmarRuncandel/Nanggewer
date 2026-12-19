@@ -203,6 +203,8 @@ export interface LayananSurat {
   nama: string;
   deskripsi: string;
   persyaratan: string[];
+  /** Isian tambahan formulir, lihat lib/isian-surat.ts. Belum ada sebelum db/05 dijalankan. */
+  isian?: string[];
   aktif: boolean;
   urutan: number;
 }

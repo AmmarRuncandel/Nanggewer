@@ -359,16 +359,31 @@ as $$
   select awalan || '-' || upper(substr(replace(gen_random_uuid()::text, '-', ''), 1, 10));
 $$;
 
+-- Isian yang berbeda tiap jenis surat; jawabannya disimpan berurutan di kolom data.
+alter table public.layanan_surat add column if not exists isian text[] not null default '{}';
+alter table public.permohonan_surat add column if not exists data jsonb not null default '[]';
+
+drop function if exists public.ajukan_surat(text,text,text,text,text,text,text,text);
 create or replace function public.ajukan_surat(
   p_jenis text, p_nik text, p_nama text, p_whatsapp text,
-  p_kampung text, p_rt text, p_rw text, p_keperluan text
+  p_kampung text, p_rt text, p_rw text, p_keperluan text,
+  p_data jsonb default '{}'
 ) returns text
 language plpgsql volatile security definer
 set search_path = ''
 as $$
-declare v_kode text := public.kode_tiket('SRT');
+declare
+  v_kode    text := public.kode_tiket('SRT');
+  v_isian   text[];
+  v_baris   text;
+  v_label   text;
+  v_pilihan text;
+  v_nilai   text;
+  v_wajib   boolean;
+  v_data    jsonb := '[]';
 begin
-  if not exists (select 1 from public.layanan_surat where nama = p_jenis and aktif) then
+  select l.isian into v_isian from public.layanan_surat l where l.nama = p_jenis and l.aktif;
+  if not found then
     raise exception 'JENIS_TIDAK_ADA';
   end if;
   if p_nik !~ '^[0-9]{16}$'
@@ -379,14 +394,36 @@ begin
      or length(coalesce(p_rt, '')) > 3 or length(coalesce(p_rw, '')) > 3 then
     raise exception 'DATA_TIDAK_VALID';
   end if;
+
+  -- Aturan baca baris sama dengan lib/isian-surat.ts.
+  foreach v_baris in array v_isian loop
+    v_wajib := trim(v_baris) !~* '\(boleh kosong\)$';
+    v_baris := regexp_replace(trim(v_baris), '\s*\(boleh kosong\)$', '', 'i');
+    v_label := trim(split_part(v_baris, ':', 1));
+    v_pilihan := trim(substr(v_baris, length(split_part(v_baris, ':', 1)) + 2));
+    continue when v_label = '';
+    v_nilai := trim(coalesce(p_data ->> v_label, ''));
+    if v_nilai = '' then
+      if v_wajib then raise exception 'DATA_TIDAK_VALID'; end if;
+      continue;
+    end if;
+    if length(v_nilai) > 200
+       or (v_pilihan <> '' and v_nilai not in (select trim(x) from unnest(string_to_array(v_pilihan, '/')) x))
+       or (v_label ~* '^tanggal' and v_nilai !~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+       or (v_label ~* '^(nik|nomor kk)\y' and v_nilai !~ '^[0-9]{16}$') then
+      raise exception 'DATA_TIDAK_VALID';
+    end if;
+    v_data := v_data || jsonb_build_object('label', v_label, 'nilai', v_nilai);
+  end loop;
+
   if (select count(*) from public.permohonan_surat
       where nik = p_nik and dibuat_pada > now() - interval '1 day') >= 5 then
     raise exception 'TERLALU_SERING';
   end if;
 
-  insert into public.permohonan_surat (kode, jenis, nik, nama, whatsapp, kampung, rt, rw, keperluan)
+  insert into public.permohonan_surat (kode, jenis, nik, nama, whatsapp, kampung, rt, rw, keperluan, data)
   values (v_kode, p_jenis, p_nik, trim(p_nama), p_whatsapp, p_kampung,
-          nullif(trim(p_rt), ''), nullif(trim(p_rw), ''), trim(p_keperluan));
+          nullif(trim(p_rt), ''), nullif(trim(p_rw), ''), trim(p_keperluan), v_data);
   return v_kode;
 end $$;
 
@@ -446,11 +483,11 @@ $$;
 revoke execute on function public.kode_tiket(text) from public, anon, authenticated;
 revoke execute on function public.adalah_admin() from public, anon;
 grant execute on function public.adalah_admin() to authenticated;
-revoke execute on function public.ajukan_surat(text,text,text,text,text,text,text,text) from public;
+revoke execute on function public.ajukan_surat(text,text,text,text,text,text,text,text,jsonb) from public;
 revoke execute on function public.kirim_pengaduan(text,text,text,text,text) from public;
 revoke execute on function public.lacak_tiket(text) from public;
 revoke execute on function public.cek_pbb(text) from public;
-grant execute on function public.ajukan_surat(text,text,text,text,text,text,text,text) to anon, authenticated;
+grant execute on function public.ajukan_surat(text,text,text,text,text,text,text,text,jsonb) to anon, authenticated;
 grant execute on function public.kirim_pengaduan(text,text,text,text,text) to anon, authenticated;
 grant execute on function public.lacak_tiket(text) to anon, authenticated;
 grant execute on function public.cek_pbb(text) to anon, authenticated;

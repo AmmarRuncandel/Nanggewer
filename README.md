@@ -18,6 +18,7 @@ Buka http://localhost:3000. Tanpa kunci Supabase, situs memakai data bawaan dari
    - `db/01_schema.sql` untuk tabel, hak akses, fungsi, dan penyimpanan foto
    - `db/02_seed.sql` untuk data awal desa
    - `db/04_wisata_liputan.sql` hanya bila database dibuat sebelum 18 Desember 2026
+   - `db/05_isian_surat.sql` hanya bila database dibuat sebelum 19 Desember 2026
 3. Buat akun petugas di Authentication > Users > Add user, centang "Auto Confirm User".
 4. Ganti `GANTI_DENGAN_EMAIL_ADMIN` di `db/03_admin.sql` dengan email akun itu, lalu jalankan.
 5. Matikan pendaftaran umum di Authentication > Sign In / Providers ("Allow new users to sign up").

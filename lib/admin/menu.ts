@@ -352,6 +352,7 @@ export const daftarMenu: Menu[] = [
       { nama: "nama", label: "Nama surat", tipe: "teks", wajib: true },
       { nama: "deskripsi", label: "Kegunaan", tipe: "paragraf", wajib: true },
       { nama: "persyaratan", label: "Yang perlu disiapkan", tipe: "daftar", bantuan: "Satu persyaratan per baris." },
+      { nama: "isian", label: "Isian tambahan di formulir", tipe: "daftar", bantuan: "Satu isian per baris. Pilihan: \"Agama: Islam / Kristen\". Diawali \"Tanggal\" menjadi pemilih tanggal. Akhiri dengan \"(boleh kosong)\" bila tidak wajib." },
       urutan,
       { nama: "aktif", label: "Bisa diajukan warga", tipe: "ya", awal: true },
     ],

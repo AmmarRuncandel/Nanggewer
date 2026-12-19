@@ -6,6 +6,7 @@ import { type FormEvent, type ReactNode, startTransition, useActionState, useSta
 import { Kolom } from "@/components/ui/Kolom";
 import type { LayananSurat } from "@/lib/data/tipe";
 import { rupiah, tanggal } from "@/lib/format";
+import { bacaIsian } from "@/lib/isian-surat";
 import { ajukanSurat, cekPbb, kirimPengaduan, lacakTiket, type HasilKirim } from "@/lib/layanan/aksi";
 
 /** Memanggil aksi tanpa mengosongkan isian saat ada galat. */
@@ -73,7 +74,9 @@ export function FormSurat(props: { layanan: LayananSurat[]; kampung: string[] })
 
 function IsiSurat({ layanan, kampung, ulang }: { layanan: LayananSurat[]; kampung: string[]; ulang: () => void }) {
   const [hasil, aksi, proses] = useActionState(ajukanSurat, {});
-  const [jenis, setJenis] = useState(layanan[0]);
+  // Yang disimpan id-nya, agar isian ikut berubah bila daftar jenis surat diperbarui.
+  const [dipilihId, setDipilihId] = useState(layanan[0]?.id);
+  const jenis = layanan.find((l) => l.id === dipilihId) ?? layanan[0];
 
   if (hasil.kode) {
     return (
@@ -101,7 +104,7 @@ function IsiSurat({ layanan, kampung, ulang }: { layanan: LayananSurat[]; kampun
                 }`}
               >
                 <span className="flex items-start gap-3">
-                  <input type="radio" name="jenis" value={l.nama} checked={dipilih} onChange={() => setJenis(l)} className="mt-0.5 size-5 shrink-0 accent-daun" />
+                  <input type="radio" name="jenis" value={l.nama} checked={dipilih} onChange={() => setDipilihId(l.id)} className="mt-0.5 size-5 shrink-0 accent-daun" />
                   <span>
                     <span className="block font-semibold">{l.nama}</span>
                     <span className="text-[0.9375rem] text-lumut">{l.deskripsi}</span>
@@ -146,6 +149,31 @@ function IsiSurat({ layanan, kampung, ulang }: { layanan: LayananSurat[]; kampun
             <input id="surat-rw" name="rw" inputMode="numeric" maxLength={3} className="isian" />
           </Kolom>
         </div>
+        {/* Berganti sesuai jenis surat; kuncinya membuat isian lama dikosongkan. */}
+        {bacaIsian(jenis?.isian).map((i, n) => {
+          const id = `surat-x${n}`;
+          const nama = `isian:${i.label}`;
+          return (
+            <Kolom key={`${jenis.id}-${i.label}`} id={id} label={i.label} opsional={!i.wajib} galat={hasil.kolom?.[`x${n}`]}>
+              {i.pilihan.length > 0 ? (
+                <select {...atribut(id, hasil)} name={nama} defaultValue="" className="isian">
+                  <option value="" disabled={i.wajib}>Pilih</option>
+                  {i.pilihan.map((p) => <option key={p}>{p}</option>)}
+                </select>
+              ) : (
+                <input
+                  {...atribut(id, hasil)}
+                  name={nama}
+                  type={i.tipe === "tanggal" ? "date" : "text"}
+                  inputMode={i.tipe === "nik" || i.tipe === "angka" ? "numeric" : undefined}
+                  autoComplete="off"
+                  maxLength={i.tipe === "nik" ? 19 : 200}
+                  className="isian"
+                />
+              )}
+            </Kolom>
+          );
+        })}
         <Kolom id="surat-keperluan" label="Keperluan" galat={hasil.kolom?.keperluan} className="sm:col-span-2">
           <textarea {...atribut("surat-keperluan", hasil)} name="keperluan" rows={3} maxLength={1000} placeholder="Misalnya: persyaratan beasiswa sekolah" className="isian" />
         </Kolom>
@@ -166,6 +194,8 @@ const topikAduan = [
   "Kebersihan lingkungan", "Keamanan", "Bantuan sosial", "Saran",
 ];
 
+const LAINNYA = "lainnya";
+
 export function FormPengaduan() {
   const [sesi, setSesi] = useState(0);
   return <IsiPengaduan key={sesi} ulang={() => setSesi((n) => n + 1)} />;
@@ -173,6 +203,7 @@ export function FormPengaduan() {
 
 function IsiPengaduan({ ulang }: { ulang: () => void }) {
   const [hasil, aksi, proses] = useActionState(kirimPengaduan, {});
+  const [kategori, setKategori] = useState(topikAduan[0]);
 
   if (hasil.kode) {
     return <Terkirim kode={hasil.kode} ulang={ulang} judul="Pengaduan terkirim" isi="Simpan kode ini untuk melihat tanggapan pemerintah desa." />;
@@ -181,13 +212,19 @@ function IsiPengaduan({ ulang }: { ulang: () => void }) {
   return (
     <form onSubmit={kirim(aksi)} noValidate className="relative grid gap-5 sm:grid-cols-2">
       <Kolom id="aduan-kategori" label="Tentang">
-        <select id="aduan-kategori" name="kategori" className="isian">
+        <select id="aduan-kategori" name="kategori" value={kategori} onChange={(e) => setKategori(e.target.value)} className="isian">
           {topikAduan.map((k) => <option key={k}>{k}</option>)}
+          <option value={LAINNYA}>Lainnya (tulis sendiri)</option>
         </select>
       </Kolom>
       <Kolom id="aduan-lokasi" label="Lokasi" galat={hasil.kolom?.lokasi}>
         <input {...atribut("aduan-lokasi", hasil)} name="lokasi" maxLength={200} placeholder="Kampung, RT, atau patokan" className="isian" />
       </Kolom>
+      {kategori === LAINNYA && (
+        <Kolom id="aduan-lain" label="Jenis pengaduan Anda" galat={hasil.kolom?.lain} className="sm:col-span-2">
+          <input {...atribut("aduan-lain", hasil)} name="kategori_lain" maxLength={80} placeholder="Misalnya: lampu jalan mati" className="isian" />
+        </Kolom>
+      )}
       <Kolom id="aduan-isi" label="Apa yang terjadi?" galat={hasil.kolom?.isi} className="sm:col-span-2">
         <textarea {...atribut("aduan-isi", hasil)} name="isi" rows={5} maxLength={3000} className="isian" />
       </Kolom>

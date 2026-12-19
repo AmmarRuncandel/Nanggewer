@@ -188,3 +188,64 @@
     scroll-behavior: auto;
   }
 }
+
+/*
+ * Daftar pilihan memakai gaya situs, bukan bawaan peramban. Berlaku di peramban
+ * yang mengenal base-select (Chrome dan Edge); peramban lain memakai daftar bawaannya.
+ */
+@supports (appearance: base-select) {
+  select.isian,
+  select.isian::picker(select) {
+    appearance: base-select;
+  }
+  select.isian {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    cursor: pointer;
+  }
+  select.isian::picker-icon {
+    color: var(--color-lumut);
+    font-size: 0.7em;
+    transition: rotate 0.2s ease-out;
+  }
+  select.isian:open::picker-icon {
+    rotate: 180deg;
+  }
+  select.isian::picker(select) {
+    margin-block: 0.375rem;
+    /* Cukup tinggi untuk semua pilihan; hanya di layar pendek daftar perlu digulir. */
+    max-height: min(32rem, 80dvh);
+    overflow-y: auto;
+    scrollbar-width: none;
+    padding: 0.375rem;
+    border: 1px solid var(--color-garis);
+    border-radius: 1rem;
+    background: var(--color-gading);
+    color: var(--color-tinta);
+    box-shadow: 0 12px 28px rgb(20 58 34 / 0.14);
+  }
+  select.isian option {
+    min-height: 2.75rem;
+    padding: 0.5rem 0.85rem;
+    border-radius: 0.65rem;
+    cursor: pointer;
+  }
+  select.isian option::checkmark {
+    display: none;
+  }
+  select.isian option:hover,
+  select.isian option:focus-visible {
+    background: var(--color-pasir);
+  }
+  select.isian option:checked {
+    background: var(--color-pucuk);
+    color: var(--color-hutan);
+    font-weight: 600;
+  }
+  select.isian option:disabled {
+    color: var(--color-lumut);
+    cursor: default;
+  }
+}

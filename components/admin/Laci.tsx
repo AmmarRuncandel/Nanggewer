@@ -145,6 +145,13 @@ function DataWarga({ menu, baris, opsi }: { menu: Menu; baris: Baris; opsi: Opsi
             <dd className="whitespace-pre-line break-words"><Sel menu={menu} baris={baris} nama={i.nama} opsi={opsi} /></dd>
           </div>
         ))}
+        {Array.isArray(baris.data) &&
+          (baris.data as { label: string; nilai: string }[]).map((d) => (
+            <div key={d.label}>
+              <dt className="text-sm text-lumut">{d.label}</dt>
+              <dd className="break-words">{/^tanggal/i.test(d.label) ? tanggal(d.nilai) : d.nilai}</dd>
+            </div>
+          ))}
       </dl>
       {wa && (
         <a

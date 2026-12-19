@@ -60,7 +60,7 @@ function jelaskan(kode: string | undefined, menu: Menu): HasilAksi {
   }
   if (kode === "42501") return { galat: "Akun ini tidak punya hak untuk mengubah data." };
   if (kode === "23514") return { galat: "Ada angka atau pilihan di luar batas yang diizinkan." };
-  if (kode === "PGRST204" || kode === "PGRST205") return { galat: "Database belum versi terbaru. Jalankan db/04_wisata_liputan.sql di Supabase." };
+  if (kode === "PGRST204" || kode === "PGRST205") return { galat: "Database belum versi terbaru. Jalankan file SQL terbaru di folder db (04 dan 05) di Supabase." };
   return { galat: "Perubahan belum tersimpan. Periksa sambungan lalu coba lagi." };
 }
 

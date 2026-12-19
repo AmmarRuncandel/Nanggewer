@@ -268,10 +268,10 @@ insert into public.produk (nama, kategori, deskripsi, lokasi, harga, whatsapp, f
 on conflict do nothing;
 select setval(pg_get_serial_sequence('public.produk', 'id'), (select max(id) from public.produk));
 
-insert into public.layanan_surat (nama, deskripsi, persyaratan, aktif, id, urutan) values
-  ('SKTM untuk Siswa dan Mahasiswa', 'Surat Keterangan Tidak Mampu untuk keperluan sekolah atau kuliah.', array['NIK siswa', 'Nama sekolah, kelas, dan jurusan', 'Nama dan pekerjaan ayah serta ibu', 'Surat Pernyataan Tidak Mampu'], true, 1, 1),
-  ('SKTM Umum', 'Surat Keterangan Tidak Mampu untuk pengajuan bantuan, misalnya biaya BPJS.', array['NIK dan nomor Kartu Keluarga', 'Nomor kartu BPJS, bila ada', 'Pekerjaan dan penghasilan per bulan', 'Surat Pernyataan Tidak Mampu'], true, 2, 2),
-  ('Surat Keterangan Belum Kawin', 'Menerangkan bahwa pemohon belum pernah menikah, misalnya untuk melamar pekerjaan.', array['NIK', 'Alamat lengkap beserta RT dan RW', 'Pekerjaan saat ini'], true, 3, 3)
+insert into public.layanan_surat (nama, deskripsi, persyaratan, isian, aktif, id, urutan) values
+  ('SKTM untuk Siswa dan Mahasiswa', 'Surat Keterangan Tidak Mampu untuk keperluan sekolah atau kuliah.', array['NIK siswa', 'Nama sekolah, kelas, dan jurusan', 'Nama dan pekerjaan ayah serta ibu', 'Surat Pernyataan Tidak Mampu'], array['Jenis kelamin: Laki-laki / Perempuan', 'Tempat lahir', 'Tanggal lahir', 'Agama: Islam / Kristen / Katolik / Hindu / Buddha / Konghucu', 'Pekerjaan', 'Sekolah atau kampus', 'Kelas atau semester', 'Jurusan (boleh kosong)', 'Nama ayah', 'Pekerjaan ayah', 'Nama ibu', 'Pekerjaan ibu', 'NIK orang tua pembuat pernyataan', 'Nomor ID DTKS (boleh kosong)'], true, 1, 1),
+  ('SKTM Umum', 'Surat Keterangan Tidak Mampu untuk pengajuan bantuan, misalnya biaya BPJS.', array['NIK dan nomor Kartu Keluarga', 'Nomor kartu BPJS, bila ada', 'Pekerjaan dan penghasilan per bulan', 'Surat Pernyataan Tidak Mampu'], array['Jenis kelamin: Laki-laki / Perempuan', 'Tempat lahir', 'Tanggal lahir', 'Agama: Islam / Kristen / Katolik / Hindu / Buddha / Konghucu', 'Status perkawinan: Belum Kawin / Kawin / Cerai Hidup / Cerai Mati', 'Pekerjaan', 'Penghasilan per bulan (Rp)', 'Nomor KK', 'Nomor kartu BPJS (boleh kosong)', 'Nomor ID DTKS (boleh kosong)'], true, 2, 2),
+  ('Surat Keterangan Belum Kawin', 'Menerangkan bahwa pemohon belum pernah menikah, misalnya untuk melamar pekerjaan.', array['NIK', 'Alamat lengkap beserta RT dan RW', 'Pekerjaan saat ini'], array['Jenis kelamin: Laki-laki / Perempuan', 'Tempat lahir', 'Tanggal lahir', 'Agama: Islam / Kristen / Katolik / Hindu / Buddha / Konghucu', 'Pekerjaan'], true, 3, 3)
 on conflict do nothing;
 select setval(pg_get_serial_sequence('public.layanan_surat', 'id'), (select max(id) from public.layanan_surat));
 
