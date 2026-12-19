@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     template: "%s | Desa Nanggewer",
   },
   description:
-    "Situs resmi Pemerintah Desa Nanggewer, Kecamatan Pagerageung, Kabupaten Tasikmalaya: layanan surat, pengaduan, data penduduk, pemerintahan, dan potensi desa.",
+    "Situs resmi Pemerintah Desa Nanggewer, Kecamatan Pagerageung, Kabupaten Tasikmalaya: layanan surat, pengaduan, data penduduk, pemerintahan, wisata, dan UMKM desa.",
   icons: { icon: "/desa/lambang.png" },
 };
 

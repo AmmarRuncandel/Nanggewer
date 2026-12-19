@@ -1,4 +1,3 @@
-import { FileDown } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Progres } from "@/components/situs/Grafik";
@@ -6,19 +5,17 @@ import { JudulHalaman } from "@/components/situs/JudulHalaman";
 import { Kosong } from "@/components/situs/Kosong";
 import { ambil } from "@/lib/data/publik";
 import type { Apbdes } from "@/lib/data/tipe";
-import { persen, rupiah, tanggal } from "@/lib/format";
+import { persen, rupiah } from "@/lib/format";
 
 export const metadata: Metadata = {
   title: "Transparansi",
-  description: "APBDes, pembangunan, dan produk hukum Desa Nanggewer.",
+  description: "APBDes dan pembangunan Desa Nanggewer.",
 };
 
 const jumlah = (b: Apbdes[], k: "anggaran" | "realisasi") => b.reduce((n, x) => n + x[k], 0);
 
 export default async function HalamanTransparansi() {
-  const [apbdes, pembangunan, hukum] = await Promise.all([
-    ambil("apbdes"), ambil("pembangunan"), ambil("produk_hukum"),
-  ]);
+  const [apbdes, pembangunan] = await Promise.all([ambil("apbdes"), ambil("pembangunan")]);
   const tahun = apbdes[0]?.tahun;
   const berjalan = apbdes.filter((a) => a.tahun === tahun);
   const kelompok = (["Pendapatan", "Belanja", "Pembiayaan"] as const)
@@ -28,7 +25,7 @@ export default async function HalamanTransparansi() {
   return (
     <>
       <JudulHalaman judul="Uang desa, terbuka untuk warga">
-        Anggaran, pembangunan, dan peraturan yang berlaku di Desa Nanggewer.
+        Anggaran dan kegiatan pembangunan Desa Nanggewer.
       </JudulHalaman>
 
       <section id="apbdes" className="wadah pb-18">
@@ -87,32 +84,6 @@ export default async function HalamanTransparansi() {
             </ul>
           )}
         </div>
-      </section>
-
-      <section id="produk-hukum" className="wadah py-18 md:py-24">
-        <h2 className="judul-bagian mb-7">Produk hukum desa</h2>
-        {hukum.length === 0 ? (
-          <Kosong judul="Belum ada peraturan yang diunggah">
-            Peraturan Desa, Peraturan Kepala Desa, dan Keputusan Kepala Desa akan dapat dibaca dan diunduh di sini.
-          </Kosong>
-        ) : (
-          <ul className="divide-y divide-garis border-y border-garis">
-            {hukum.map((h) => (
-              <li key={h.id} className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-5">
-                <div className="max-w-2xl">
-                  <h3 className="text-xl">{h.judul}</h3>
-                  <p className="mt-1 text-lumut">{h.nomor}, ditetapkan <time dateTime={h.tanggal}>{tanggal(h.tanggal)}</time></p>
-                </div>
-                {h.berkas_url && (
-                  <a href={h.berkas_url} target="_blank" rel="noopener noreferrer" className="tombol tombol-garis">
-                    <FileDown aria-hidden className="size-5" />
-                    Buka berkas
-                  </a>
-                )}
-              </li>
-            ))}
-          </ul>
-        )}
       </section>
     </>
   );

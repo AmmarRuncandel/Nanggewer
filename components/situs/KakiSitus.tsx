@@ -14,7 +14,8 @@ const kolom = [
       ["/pemerintahan", "Perangkat desa"],
       ["/pemerintahan#lembaga", "Lembaga desa"],
       ["/penduduk", "Data penduduk"],
-      ["/potensi", "Wisata dan produk"],
+      ["/wisata", "Wisata"],
+      ["/umkm", "UMKM"],
     ],
   },
   {
@@ -24,7 +25,8 @@ const kolom = [
       ["/layanan#lacak", "Lacak permohonan"],
       ["/layanan#pengaduan", "Tulis pengaduan"],
       ["/layanan#pbb", "Cek PBB"],
-      ["/transparansi", "Anggaran dan peraturan"],
+      ["/transparansi", "Anggaran desa"],
+      ["/produk-hukum", "Produk hukum"],
     ],
   },
 ] as const;

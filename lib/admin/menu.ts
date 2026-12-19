@@ -53,7 +53,7 @@ const naik = (kolom: string) => [{ kolom, naik: true }];
 const turun = (kolom: string) => [{ kolom, naik: false }];
 
 export const grupMenu = [
-  "Layanan warga", "Kabar dan anggaran", "Pemerintahan", "Data desa", "Potensi", "Pengaturan",
+  "Layanan warga", "Kabar dan anggaran", "Pemerintahan", "Data desa", "Wisata dan UMKM", "Pengaturan",
 ] as const;
 
 export const daftarMenu: Menu[] = [
@@ -311,9 +311,9 @@ export const daftarMenu: Menu[] = [
     ],
   },
 
-  /* ---------- Potensi ---------- */
+  /* ---------- Wisata dan UMKM ---------- */
   {
-    kunci: "wisata", tabel: "wisata", label: "Wisata", satuan: "tempat wisata", grup: "Potensi", Ikon: Mountain,
+    kunci: "wisata", tabel: "wisata", label: "Wisata", satuan: "tempat wisata", grup: "Wisata dan UMKM", Ikon: Mountain,
     kolom: ["nama", "foto_url", "lokasi", "jarak_km"], cari: ["nama", "lokasi"], urut: naik("urutan"),
     isian: [
       { nama: "nama", label: "Nama tempat", tipe: "teks", wajib: true },
@@ -329,7 +329,7 @@ export const daftarMenu: Menu[] = [
     ],
   },
   {
-    kunci: "produk", tabel: "produk", label: "Produk warga", satuan: "produk", grup: "Potensi", Ikon: ShoppingBasket,
+    kunci: "produk", tabel: "produk", label: "Produk UMKM", satuan: "produk", grup: "Wisata dan UMKM", Ikon: ShoppingBasket,
     kolom: ["nama", "kategori", "harga", "unggulan"], cari: ["nama", "deskripsi"], saring: "kategori", urut: naik("urutan"),
     isian: [
       { nama: "nama", label: "Nama produk", tipe: "teks", wajib: true },

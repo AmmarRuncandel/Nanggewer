@@ -135,7 +135,7 @@ export default async function Beranda() {
         <section className="wadah py-18 md:py-26">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <h2 className="judul-bagian">Tempat untuk dikunjungi</h2>
-            <Link href="/potensi" className="tautan">Cara menuju lokasi</Link>
+            <Link href="/wisata" className="tautan">Cara menuju lokasi</Link>
           </div>
           <div className="mt-8 grid gap-6 lg:grid-cols-[1.6fr_1fr]">
             <article className="flex flex-col">
@@ -171,7 +171,7 @@ export default async function Beranda() {
               <p className="mt-4 text-lg">
                 Pohon aren ada di lambang desa. Gula dari niranya menjadi olahan utama warga Kampung Nyalenghor.
               </p>
-              <Link href="/potensi#produk" className="tautan mt-6 inline-block">Semua hasil desa</Link>
+              <Link href="/umkm" className="tautan mt-6 inline-block">Lihat semua UMKM</Link>
             </div>
             <ul className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
               {unggulan.map((p) => (

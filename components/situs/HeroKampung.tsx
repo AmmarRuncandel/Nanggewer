@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, animate, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, animate, motion, useInView, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -10,6 +10,9 @@ import { angka } from "@/lib/format";
 const L = 1440;
 const T = 520;
 const bulat = (n: number) => Math.round(n * 10) / 10;
+const GANTI_MS = 2500;
+/** Setelah dipilih sendiri, kampung itu ditahan lebih lama sebelum berganti lagi. */
+const TAHAN_MS = 8000;
 
 /** Tepi atas petak sawah: dua gelombang bertumpuk supaya tidak terlihat mekanis. */
 function tepi(dasar: number, fase: number, tinggi: number) {
@@ -45,6 +48,18 @@ const baris = [
   { dasar: 444, fase: 0.9, tinggi: 16, warna: "#1f5730", gelap: true, kiri: "72%", kiriPonsel: "66%" },
 ];
 
+function Identitas({ k, foto }: { k: Dusun; foto: string | null | undefined }) {
+  return (
+    <>
+      {foto && <Image src={foto} alt="" width={104} height={130} className="h-16 w-13 rounded-lg object-cover object-top" />}
+      <div className="min-w-0">
+        <h2 className="text-xl">Kampung {k.nama}</h2>
+        {k.kepala && <p className="mt-1 text-[0.9375rem] leading-snug text-lumut">Kepala kampung: {k.kepala}</p>}
+      </div>
+    </>
+  );
+}
+
 function Angka({ nilai }: { nilai: number }) {
   const ref = useRef<HTMLSpanElement>(null);
   const dari = useRef(nilai);
@@ -78,14 +93,44 @@ interface Props {
 
 export function HeroKampung({ nama, motto, artiMotto, lokasi, dusun, foto }: Props) {
   const kampung = dusun.slice(0, baris.length);
-  const [pilih, setPilih] = useState(Math.min(1, Math.max(0, kampung.length - 1)));
+  const [pilih, setPilih] = useState(0);
+  const [dipilihSendiri, setDipilihSendiri] = useState(false);
+  const [ditunjuk, setDitunjuk] = useState(false);
+  const hero = useRef<HTMLElement>(null);
+  const terlihat = useInView(hero, { amount: 0.3 });
+  const diam = useReducedMotion();
   const aktif = kampung[pilih];
+
+  // Berganti sendiri dari petak teratas ke terbawah, selama hero terlihat dan tidak sedang ditunjuk.
+  useEffect(() => {
+    if (!terlihat || ditunjuk || diam || kampung.length < 2) return;
+    const jeda = setTimeout(
+      () => {
+        setDipilihSendiri(false);
+        setPilih((i) => (i + 1) % kampung.length);
+      },
+      dipilihSendiri ? TAHAN_MS : GANTI_MS,
+    );
+    return () => clearTimeout(jeda);
+  }, [pilih, dipilihSendiri, terlihat, ditunjuk, diam, kampung.length]);
+
+  const pilihSendiri = (i: number) => {
+    setPilih(i);
+    setDipilihSendiri(true);
+  };
+  // Kursor atau fokus papan ketik menahan pergantian; sentuhan jari tidak.
+  const tahan = {
+    onPointerEnter: (e: React.PointerEvent) => e.pointerType === "mouse" && setDitunjuk(true),
+    onPointerLeave: () => setDitunjuk(false),
+    onFocus: (e: React.FocusEvent) => e.target.matches(":focus-visible") && setDitunjuk(true),
+    onBlur: () => setDitunjuk(false),
+  };
   const luas = aktif
     ? aktif.luas_pemukiman + aktif.luas_sawah + aktif.luas_kebun_hutan + aktif.luas_fasilitas
     : 0;
 
   return (
-    <section className="relative overflow-hidden">
+    <section ref={hero} className="relative overflow-hidden">
       <div className="wadah pointer-events-none relative z-10 grid items-end gap-8 pt-10 md:pt-14 lg:grid-cols-[1fr_22rem]">
         <div className="pointer-events-auto">
           <h1 className="text-[clamp(2.9rem,1.6rem+6vw,6rem)] font-bold leading-[0.95] text-hutan">{nama}</h1>
@@ -101,29 +146,31 @@ export function HeroKampung({ nama, motto, artiMotto, lokasi, dusun, foto }: Pro
         </div>
 
         {aktif && (
-          <div aria-live="polite" className="pointer-events-auto rounded-panel border border-garis bg-gading p-5">
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div
-                key={aktif.id}
-                initial={{ opacity: 0, x: 10 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -10 }}
-                transition={{ duration: 0.16 }}
-                className="flex items-center gap-3"
-              >
-                {foto[aktif.nama] && (
-                  <Image src={foto[aktif.nama]!} alt="" width={104} height={130} className="h-16 w-13 rounded-lg object-cover object-top" />
-                )}
-                <div className="min-w-0">
-                  <h2 className="text-xl">Kampung {aktif.nama}</h2>
-                  {aktif.kepala && (
-                    <p className="mt-1 text-[0.9375rem] leading-snug text-lumut">
-                      Kepala kewilayahan: {aktif.kepala}
-                    </p>
-                  )}
+          <div
+            {...tahan}
+            aria-live={dipilihSendiri ? "polite" : "off"}
+            className="pointer-events-auto rounded-panel border border-garis bg-gading p-5"
+          >
+            <div className="grid">
+              {/* Salinan tak terlihat menjaga tinggi kartu tetap sama saat kampung berganti. */}
+              {kampung.map((k) => (
+                <div key={k.id} aria-hidden className="invisible col-start-1 row-start-1 flex items-center gap-3">
+                  <Identitas k={k} foto={foto[k.nama]} />
                 </div>
-              </motion.div>
-            </AnimatePresence>
+              ))}
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={aktif.id}
+                  initial={{ opacity: 0, x: 10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -10 }}
+                  transition={{ duration: 0.16 }}
+                  className="col-start-1 row-start-1 flex items-center gap-3"
+                >
+                  <Identitas k={aktif} foto={foto[aktif.nama]} />
+                </motion.div>
+              </AnimatePresence>
+            </div>
             <dl className="mt-4 grid grid-cols-3 gap-3 border-t border-garis pt-4">
               {(
                 [
@@ -140,6 +187,7 @@ export function HeroKampung({ nama, motto, artiMotto, lokasi, dusun, foto }: Pro
                 </div>
               ))}
             </dl>
+            <p className="mt-3 text-sm text-lumut">Pilih kampung pada gambar untuk melihat datanya.</p>
           </div>
         )}
       </div>
@@ -168,7 +216,7 @@ export function HeroKampung({ nama, motto, artiMotto, lokasi, dusun, foto }: Pro
                 initial={{ y: 60 }}
                 animate={{ y: 0 }}
                 transition={{ duration: 0.9, delay: i * 0.07, ease: [0.22, 1, 0.36, 1] }}
-                onClick={() => setPilih(i)}
+                onClick={() => pilihSendiri(i)}
                 className="cursor-pointer"
               >
                 <motion.path
@@ -201,7 +249,8 @@ export function HeroKampung({ nama, motto, artiMotto, lokasi, dusun, foto }: Pro
               key={k.id}
               type="button"
               aria-pressed={pilih === i}
-              onClick={() => setPilih(i)}
+              onClick={() => pilihSendiri(i)}
+              {...tahan}
               style={
                 {
                   top: `${((b.dasar + 22) / T) * 100}%`,
