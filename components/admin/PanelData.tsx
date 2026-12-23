@@ -1,8 +1,9 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronLeft, ChevronRight, CircleCheck, Plus, Search } from "lucide-react";
+import { ChevronLeft, ChevronRight, CircleCheck, Lock, Plus, Search } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { cariMenu } from "@/lib/admin/menu";
@@ -15,12 +16,13 @@ interface Props {
   kunci: string;
   baris: Baris[];
   opsi: Opsi;
+  terkunci?: boolean;
   galat?: string;
 }
 
 const PER_HALAMAN = 25;
 
-export function PanelData({ kunci, baris, opsi, galat }: Props) {
+export function PanelData({ kunci, baris, opsi, terkunci, galat }: Props) {
   const menu = cariMenu(kunci)!;
   const jalur = usePathname();
   const buka = Number(useSearchParams().get("buka"));
@@ -97,8 +99,13 @@ export function PanelData({ kunci, baris, opsi, galat }: Props) {
   }
 
   const labelSaring = menu.saring ? labelKolom(menu, menu.saring).toLowerCase() : "";
-  const namaSaring = (v: unknown) =>
-    menu.saring === "lembaga_id" ? (opsi.lembaga.find((l) => l.id === v)?.nama ?? "-") : String(v);
+  const namaSaring = (v: unknown) => {
+    if (menu.saring === "lembaga_id") return opsi.lembaga.find((l) => l.id === v)?.nama ?? "-";
+    if (menu.saring === "tampil_di") {
+      return ({ layanan: "Mode layanan", "non-layanan": "Non-layanan", keduanya: "Hybrid (keduanya)" } as Record<string, string>)[String(v)] ?? String(v);
+    }
+    return String(v);
+  };
   const pilihanSaring = menu.saring ? [...new Set(baris.map((b) => b[menu.saring!]).filter((v) => v != null))] : [];
 
   const cari = kata.trim().toLowerCase();
@@ -131,13 +138,26 @@ export function PanelData({ kunci, baris, opsi, galat }: Props) {
     <>
       <div className="flex flex-wrap items-start justify-between gap-4">
         {judul}
-        {!menu.kotakMasuk && (
+        {!menu.kotakMasuk && !menu.tanpaTambah && !terkunci && (
           <button type="button" onClick={() => setPilih("baru")} className="tombol tombol-utama">
             <Plus aria-hidden className="size-5" />
             Tambah {menu.satuan}
           </button>
         )}
       </div>
+
+      {terkunci && (
+        <div role="note" className="mt-6 flex items-start gap-3 rounded-xl bg-jerami px-4 py-3 text-tinta">
+          <Lock aria-hidden className="mt-0.5 size-5 shrink-0 text-hutan" />
+          <p className="text-[0.9375rem]">
+            Fitur layanan warga saat ini masih dikunci. Anda tetap dapat membuka dan melihat data, namun perubahan atau penambahan data dinonaktifkan. Untuk membukanya, ubah pengaturan di{" "}
+            <Link href="/nanggewer/status-layanan" className="tautan">
+              Pengaturan layanan
+            </Link>
+            .
+          </p>
+        </div>
+      )}
 
       {baris.length === 0 ? (
         <div className="mt-8 rounded-panel bg-gading px-6 py-14 text-center">
@@ -182,6 +202,54 @@ export function PanelData({ kunci, baris, opsi, galat }: Props) {
           <div className="mt-4 overflow-hidden rounded-panel bg-gading">
             {tampil.length === 0 ? (
               <p className="px-6 py-12 text-center text-lumut">Tidak ada yang cocok. Coba kata lain atau hapus saringan.</p>
+            ) : menu.kunci === "bantuan" && !saring ? (
+              <div className="divide-y divide-garis">
+                {(
+                  [
+                    { kode: "layanan", judul: "Mode Layanan", ket: "Tampil saat fitur layanan warga aktif" },
+                    { kode: "non-layanan", judul: "Non-Layanan", ket: "Tampil saat fitur layanan warga ditutup" },
+                    { kode: "keduanya", judul: "Hybrid (Keduanya)", ket: "Selalu tampil di mode layanan maupun non-layanan" },
+                  ] as const
+                ).map((grup) => {
+                  const itemGrup = hasil.filter(
+                    (b) =>
+                      (b.tampil_di ?? (String(b.tautan ?? "").startsWith("/layanan") ? "layanan" : "keduanya")) ===
+                      grup.kode,
+                  );
+                  return (
+                    <div key={grup.kode} className="p-5">
+                      <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+                        <div>
+                          <h2 className="text-lg font-semibold text-hutan">{grup.judul}</h2>
+                          <p className="text-sm text-lumut">{grup.ket}</p>
+                        </div>
+                        <span className="text-sm text-lumut">{itemGrup.length} pertanyaan</span>
+                      </div>
+                      {itemGrup.length === 0 ? (
+                        <p className="rounded-xl bg-pasir/60 px-4 py-3 text-sm text-lumut">Belum ada pertanyaan pada kelompok ini.</p>
+                      ) : (
+                        <ul className="divide-y divide-garis/70 rounded-xl border border-garis/70 bg-tulang/50">
+                          {itemGrup.map((b) => (
+                            <li key={b.id}>
+                              <button
+                                type="button"
+                                onClick={() => setPilih(b)}
+                                className="flex w-full items-center justify-between gap-4 px-4 py-3 text-left transition-colors hover:bg-pucuk/45"
+                              >
+                                <span className="min-w-0 flex-1">
+                                  <span className="block font-semibold text-tinta">{String(b.pertanyaan)}</span>
+                                  <span className="mt-0.5 block truncate text-sm text-lumut">{String(b.jawaban)}</span>
+                                </span>
+                                <Sel menu={menu} baris={b} nama="tampil_di" opsi={opsi} />
+                              </button>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
             ) : (
               <>
                 <table className="hidden w-full text-left md:table">
@@ -249,7 +317,7 @@ export function PanelData({ kunci, baris, opsi, galat }: Props) {
       {pilih && (
         <Laci
           key={pilih === "baru" ? "baru" : pilih.id}
-          menu={menu} baris={pilih === "baru" ? null : pilih} opsi={opsi} tutup={tutup}
+          menu={menu} baris={pilih === "baru" ? null : pilih} opsi={opsi} terkunci={terkunci} tutup={tutup}
         />
       )}
       {pemberitahuan}

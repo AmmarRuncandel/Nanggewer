@@ -45,10 +45,11 @@ interface Props {
   kaki?: ReactNode;
   /** Isi tambahan di atas form, misalnya data kiriman warga. */
   kepala?: ReactNode;
+  terkunci?: boolean;
   className?: string;
 }
 
-export function FormIsian({ menu, baris, opsi, onTersimpan, onBerubah, kaki, kepala, className }: Props) {
+export function FormIsian({ menu, baris, opsi, onTersimpan, onBerubah, kaki, kepala, terkunci, className }: Props) {
   const form = useRef<HTMLFormElement>(null);
   const [nilai, setNilai] = useState<Nilai>(() => nilaiAwal(menu, baris));
   const [kolom, setKolom] = useState<Record<string, string>>({});
@@ -104,9 +105,9 @@ export function FormIsian({ menu, baris, opsi, onTersimpan, onBerubah, kaki, kep
       <div className="sticky bottom-0 border-t border-garis bg-gading px-5 py-4 sm:px-7">
         <p role="alert" className="mb-3 font-medium text-bahaya empty:hidden">{menyimpan ? "" : galat}</p>
         <div className="flex flex-wrap items-center gap-3">
-          <button type="submit" disabled={menyimpan || mengunggah} className="tombol tombol-utama min-w-32">
+          <button type="submit" disabled={menyimpan || mengunggah || terkunci} className="tombol tombol-utama min-w-32">
             {menyimpan && <LoaderCircle aria-hidden className="size-5 animate-spin" />}
-            {menyimpan ? "Menyimpan" : "Simpan"}
+            {terkunci ? "Dikunci" : menyimpan ? "Menyimpan" : "Simpan"}
           </button>
           {kaki}
         </div>

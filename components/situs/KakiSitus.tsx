@@ -31,8 +31,23 @@ const kolom = [
   },
 ] as const;
 
-export function KakiSitus({ profil }: { profil: ProfilDesa }) {
+const kolomTanpaLayanan = [
+  kolom[0],
+  {
+    judul: "Informasi publik",
+    tautan: [
+      ["/transparansi", "Anggaran desa"],
+      ["/pembangunan", "Pembangunan desa"],
+      ["/produk-hukum", "Produk hukum"],
+      ["/berita", "Kabar dan liputan"],
+      ["/#kantor", "Kantor desa"],
+    ],
+  },
+] as const;
+
+export function KakiSitus({ profil, layananAktif = false }: { profil: ProfilDesa; layananAktif?: boolean }) {
   const wa = nomorWa(profil.whatsapp);
+  const daftarKolom = layananAktif ? kolom : kolomTanpaLayanan;
 
   return (
     <footer className="bg-hutan text-tulang">
@@ -50,7 +65,7 @@ export function KakiSitus({ profil }: { profil: ProfilDesa }) {
           </div>
         </div>
 
-        {kolom.map((k) => (
+        {daftarKolom.map((k) => (
           <nav key={k.judul} aria-label={k.judul}>
             <h2 className="text-lg">{k.judul}</h2>
             <ul className="mt-3 space-y-1">

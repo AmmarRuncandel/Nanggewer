@@ -41,9 +41,13 @@ export interface Menu {
   tunggal?: boolean;
   /** Kiriman warga: tidak bisa ditambah dari admin. */
   kotakMasuk?: boolean;
+  /** Tidak bisa menambah baris baru dari menu ini (hanya ubah baris yang ada). */
+  tanpaTambah?: boolean;
   saring?: string;
   keterangan?: string;
 }
+
+export const MENU_LAYANAN = new Set(["surat", "pengaduan", "pbb", "jenis-surat"]);
 
 const urutan: Isian = {
   nama: "urutan", label: "Urutan tampil", tipe: "angka", separuh: true, awal: 0,
@@ -141,17 +145,32 @@ export const daftarMenu: Menu[] = [
     ],
   },
   {
-    kunci: "apbdes", tabel: "apbdes", label: "APBDes", satuan: "baris anggaran", grup: "Kabar dan anggaran", Ikon: Landmark,
+    kunci: "apbdes-anggaran", tabel: "apbdes", label: "Input Pendanaan / Anggaran", satuan: "baris anggaran", grup: "Kabar dan anggaran", Ikon: Landmark,
+    kolom: ["uraian", "tahun", "jenis", "anggaran", "anggaran_perubahan"], cari: ["uraian"], saring: "tahun",
+    urut: [{ kolom: "tahun", naik: false }, { kolom: "urutan", naik: true }],
+    keterangan: "Input Anggaran Awal dan Anggaran Perubahan. Pembiayaan dipisah antara Penerimaan dan Pengeluaran (isi angka positif).",
+    isian: [
+      { nama: "uraian", label: "Uraian", tipe: "teks", wajib: true, bantuan: "Misalnya: Pendapatan Desa atau Dana Desa" },
+      { nama: "tahun", label: "Tahun anggaran", tipe: "angka", wajib: true, separuh: true },
+      { nama: "jenis", label: "Jenis", tipe: "pilihan", wajib: true, separuh: true, pilihan: ["Pendapatan", "Belanja", "Penerimaan Pembiayaan", "Pengeluaran Pembiayaan"] },
+      { nama: "anggaran", label: "Anggaran Awal", tipe: "rupiah", wajib: true, separuh: true },
+      { nama: "anggaran_perubahan", label: "Anggaran Perubahan", tipe: "rupiah", separuh: true, bantuan: "Kosongkan bila belum ada perubahan." },
+      urutan,
+    ],
+  },
+  {
+    kunci: "apbdes-realisasi", tabel: "apbdes", label: "Input Realisasi", satuan: "realisasi anggaran", grup: "Kabar dan anggaran", Ikon: PieChart,
     kolom: ["uraian", "tahun", "jenis", "anggaran", "realisasi"], cari: ["uraian"], saring: "tahun",
     urut: [{ kolom: "tahun", naik: false }, { kolom: "urutan", naik: true }],
-    keterangan: "Situs menampilkan tahun terbaru yang ada di daftar ini.",
+    tanpaTambah: true,
+    keterangan: "Khusus menginput realisasi dari baris anggaran yang sudah terdaftar di Input Pendanaan / Anggaran.",
     isian: [
-      { nama: "uraian", label: "Uraian", tipe: "teks", wajib: true, bantuan: "Misalnya: Dana Desa" },
-      { nama: "tahun", label: "Tahun anggaran", tipe: "angka", wajib: true, separuh: true },
-      { nama: "jenis", label: "Jenis", tipe: "pilihan", wajib: true, separuh: true, pilihan: ["Pendapatan", "Belanja", "Pembiayaan"] },
-      { nama: "anggaran", label: "Anggaran", tipe: "rupiah", wajib: true, separuh: true },
-      { nama: "realisasi", label: "Realisasi", tipe: "rupiah", wajib: true, separuh: true, awal: 0 },
-      urutan,
+      { nama: "uraian", label: "Uraian", tipe: "teks", baca: true },
+      { nama: "tahun", label: "Tahun anggaran", tipe: "angka", baca: true, separuh: true },
+      { nama: "jenis", label: "Jenis", tipe: "teks", baca: true, separuh: true },
+      { nama: "anggaran", label: "Anggaran Awal", tipe: "rupiah", baca: true, separuh: true },
+      { nama: "anggaran_perubahan", label: "Anggaran Perubahan", tipe: "rupiah", baca: true, separuh: true },
+      { nama: "realisasi", label: "Realisasi", tipe: "rupiah", wajib: true, awal: 0 },
     ],
   },
   {
@@ -359,14 +378,24 @@ export const daftarMenu: Menu[] = [
   },
   {
     kunci: "bantuan", tabel: "faq", label: "Tanya jawab", satuan: "pertanyaan", grup: "Pengaturan", Ikon: CircleHelp,
-    kolom: ["pertanyaan", "jawaban"], cari: ["pertanyaan", "jawaban"], urut: naik("urutan"),
-    keterangan: "Tampil di tombol bantuan pada pojok kanan bawah situs.",
+    kolom: ["pertanyaan", "tampil_di", "jawaban"], cari: ["pertanyaan", "jawaban"], saring: "tampil_di", urut: naik("urutan"),
+    keterangan: "Tampil di tombol bantuan pada pojok kanan bawah situs. Pilih apakah pertanyaan tampil di mode layanan, non-layanan, atau keduanya (hybrid).",
     isian: [
       { nama: "pertanyaan", label: "Pertanyaan", tipe: "teks", wajib: true },
       { nama: "jawaban", label: "Jawaban", tipe: "paragraf", wajib: true },
-      { nama: "tautan", label: "Tautan", tipe: "tautan", separuh: true, bantuan: "Misalnya: /layanan#surat" },
-      { nama: "label_tautan", label: "Teks tautan", tipe: "teks", separuh: true },
+      {
+        nama: "tampil_di",
+        label: "Mode tampil",
+        tipe: "pilihan",
+        wajib: true,
+        separuh: true,
+        pilihan: ["keduanya", "layanan", "non-layanan"],
+        awal: "keduanya",
+        bantuan: "layanan = saat layanan aktif, non-layanan = saat layanan ditutup, keduanya = tampil di kedua mode (hybrid).",
+      },
       urutan,
+      { nama: "tautan", label: "Tautan", tipe: "tautan", separuh: true, bantuan: "Misalnya: /layanan#surat atau /transparansi" },
+      { nama: "label_tautan", label: "Teks tautan", tipe: "teks", separuh: true },
     ],
   },
 ];

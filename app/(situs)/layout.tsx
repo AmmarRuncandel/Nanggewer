@@ -5,18 +5,23 @@ import { KepalaSitus } from "@/components/situs/KepalaSitus";
 
 export default async function LayoutSitus({ children }: { children: React.ReactNode }) {
   const [profil, faq] = await Promise.all([ambilProfil(), ambil("faq")]);
+  const layananAktif = Boolean(profil.layanan_warga_aktif);
+  const faqTampil = faq.filter((f) => {
+    const mode = f.tampil_di ?? (f.tautan?.startsWith("/layanan") ? "layanan" : "keduanya");
+    return layananAktif ? mode !== "non-layanan" : mode !== "layanan";
+  });
 
   return (
     <>
       <a href="#isi" className="tombol tombol-padi fixed left-4 top-3 z-60 -translate-y-20 focus:translate-y-0">
         Lewati ke isi
       </a>
-      <KepalaSitus nama={profil.nama} kecamatan={profil.kecamatan} />
+      <KepalaSitus nama={profil.nama} kecamatan={profil.kecamatan} layananAktif={layananAktif} />
       <main id="isi" className="flex-1">
         {children}
       </main>
-      <KakiSitus profil={profil} />
-      {faq.length > 0 && <Bantuan faq={faq} />}
+      <KakiSitus profil={profil} layananAktif={layananAktif} />
+      {faqTampil.length > 0 && <Bantuan faq={faqTampil} />}
     </>
   );
 }

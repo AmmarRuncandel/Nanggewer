@@ -24,13 +24,20 @@ export default function HalamanRingkasan() {
 
 async function Isi() {
   if (!boleh(await sesiAdmin())) return null;
-  const [baru, surat, pengaduan, belum] = await Promise.all([
-    kirimanBaru(), kirimanTerakhir("permohonan_surat"), kirimanTerakhir("pengaduan"), yangBelumDiisi(),
+  const [baru, surat, pengaduan, belum, profil] = await Promise.all([
+    kirimanBaru(), kirimanTerakhir("permohonan_surat"), kirimanTerakhir("pengaduan"), yangBelumDiisi(), ambilProfil(),
   ]);
+  const layananTerkunci = !profil.layanan_warga_aktif;
 
   return (
     <div className="mt-7 grid items-start gap-6 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
       <div className="space-y-6">
+        {layananTerkunci && (
+          <p role="note" className="rounded-xl bg-jerami px-4 py-3 text-[0.9375rem] text-tinta">
+            Fitur layanan warga saat ini masih dikunci untuk publik. Anda dapat mengaktifkannya di menu{" "}
+            <Link href="/nanggewer/status-layanan" className="tautan">Pengaturan layanan</Link>.
+          </p>
+        )}
         <KotakMasuk kunci="surat" baru={baru.surat ?? 0} baris={surat} />
         <KotakMasuk kunci="pengaduan" baru={baru.pengaduan ?? 0} baris={pengaduan} />
       </div>
@@ -108,7 +115,7 @@ async function yangBelumDiisi() {
     { label: "Misi", href: diProfil("misi"), kosong: !profil.misi?.length },
     { label: "Jam layanan kantor", href: diProfil("jam_layanan"), kosong: !profil.jam_layanan },
     { label: "Telepon atau WhatsApp kantor", href: diProfil("telepon"), kosong: !profil.telepon && !profil.whatsapp },
-    { label: "APBDes", href: "/nanggewer/apbdes", kosong: !apbdes.length },
+    { label: "APBDes", href: "/nanggewer/apbdes-anggaran", kosong: !apbdes.length },
     { label: "Kegiatan pembangunan", href: "/nanggewer/pembangunan", kosong: !pembangunan.length },
     { label: "Produk hukum", href: "/nanggewer/produk-hukum", kosong: !hukum.length },
     { label: "Berita pertama", href: "/nanggewer/berita", kosong: !berita.length },

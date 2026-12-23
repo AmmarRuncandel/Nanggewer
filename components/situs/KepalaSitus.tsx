@@ -34,7 +34,13 @@ const menu: (Tautan | Kelompok)[] = [
     ],
   },
   { href: "/produk-hukum", label: "Produk hukum" },
-  { href: "/transparansi", label: "Transparansi" },
+  {
+    label: "Transparansi",
+    isi: [
+      { href: "/transparansi", label: "APBDes" },
+      { href: "/pembangunan", label: "Pembangunan" },
+    ],
+  },
   { href: "/berita", label: "Berita" },
 ];
 
@@ -87,6 +93,7 @@ function useSembunyi(terkunci: boolean) {
 interface Props {
   nama: string;
   kecamatan: string;
+  layananAktif?: boolean;
 }
 
 /** Penanda menu aktif menyusul di alamat dinamis; kepala situs tetap langsung tampil. */
@@ -100,7 +107,7 @@ export function KepalaSitus(props: Props) {
 
 const KepalaBerjalur = (props: Props) => <Kepala {...props} jalur={usePathname()} />;
 
-function Kepala({ nama, kecamatan, jalur }: Props & { jalur: string }) {
+function Kepala({ nama, kecamatan, layananAktif = false, jalur }: Props & { jalur: string }) {
   const [terbuka, setTerbuka] = useState(false); // menu ponsel
   const [kelompok, setKelompok] = useState<string | null>(null); // kelompok yang sedang dibuka
   const { kepala, sembunyi, tampilkan } = useSembunyi(terbuka || kelompok !== null);
@@ -228,8 +235,12 @@ function Kepala({ nama, kecamatan, jalur }: Props & { jalur: string }) {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Link href="/layanan" onClick={tutup} className="tombol tombol-utama hidden whitespace-nowrap text-[0.9375rem] sm:inline-flex">
-            Layanan warga
+          <Link
+            href={layananAktif ? "/layanan" : "/#kantor"}
+            onClick={tutup}
+            className="tombol tombol-utama hidden whitespace-nowrap text-[0.9375rem] sm:inline-flex"
+          >
+            {layananAktif ? "Layanan warga" : "Kontak desa"}
           </Link>
           <button
             type="button"
@@ -256,7 +267,7 @@ function Kepala({ nama, kecamatan, jalur }: Props & { jalur: string }) {
             className="absolute inset-x-0 top-full overflow-hidden border-b border-garis bg-tulang lg:hidden"
           >
             <div className="wadah max-h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain py-3">
-              {[...menu, { href: "/layanan", label: "Layanan warga" }].map((m) =>
+              {[...menu, layananAktif ? { href: "/layanan", label: "Layanan warga" } : { href: "/#kantor", label: "Kontak desa" }].map((m) =>
                 "isi" in m ? (
                   <div key={m.label}>
                     <button

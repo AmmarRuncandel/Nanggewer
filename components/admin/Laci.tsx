@@ -15,11 +15,12 @@ interface Props {
   /** null berarti menambah data baru. */
   baris: Baris | null;
   opsi: Opsi;
+  terkunci?: boolean;
   tutup: (kabar?: string) => void;
 }
 
 /** Panel samping untuk menambah, mengubah, dan menghapus satu data. */
-export function Laci({ menu, baris, opsi, tutup }: Props) {
+export function Laci({ menu, baris, opsi, terkunci, tutup }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [berubah, setBerubah] = useState(false);
   const [tanya, setTanya] = useState<"hapus" | "buang" | null>(null);
@@ -62,7 +63,7 @@ export function Laci({ menu, baris, opsi, tutup }: Props) {
             <h2 id="judul-laci" className="line-clamp-2 text-2xl">
               {baris ? String(baris[menu.kolom[0]]) : `Tambah ${menu.satuan}`}
             </h2>
-            {menu.kotakMasuk && baris && (
+            {menu.kotakMasuk && baris && baris.kode != null && (
               <p className="mt-1 text-lumut">Kode {String(baris.kode)}, masuk {tanggal(String(baris.dibuat_pada))}</p>
             )}
           </div>
@@ -75,12 +76,12 @@ export function Laci({ menu, baris, opsi, tutup }: Props) {
         </div>
 
         <FormIsian
-          menu={menu} baris={baris} opsi={opsi} onBerubah={setBerubah}
+          menu={menu} baris={baris} opsi={opsi} terkunci={terkunci} onBerubah={setBerubah}
           onTersimpan={() => tutup(`${satuan} ${baris ? "disimpan" : "ditambahkan"}`)}
           className="flex min-h-0 flex-1 flex-col"
-          kepala={menu.kotakMasuk && baris && <DataWarga menu={menu} baris={baris} opsi={opsi} />}
+          kepala={(menu.kotakMasuk || menu.tanpaTambah) && baris && <DataWarga menu={menu} baris={baris} opsi={opsi} />}
           kaki={
-            baris && (
+            baris && !menu.tanpaTambah && !terkunci && (
               <button type="button" onClick={() => setTanya("hapus")} className="tombol ml-auto text-bahaya hover:bg-pasir">
                 <Trash2 aria-hidden className="size-5" />
                 Hapus

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowUpRight, LayoutDashboard, LogOut, Menu as IkonMenu, X, type LucideIcon } from "lucide-react";
+import { ArrowUpRight, LayoutDashboard, LogOut, Menu as IkonMenu, SlidersHorizontal, X, type LucideIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -134,6 +134,7 @@ function IsiMenu({ id, nama, pratinjau, baru }: Omit<Props, "children"> & { id: 
         className="flex-1 overflow-y-auto px-3 pb-6"
       >
         {tautan("/nanggewer", "Ringkasan", LayoutDashboard)}
+        {tautan("/nanggewer/status-layanan", "Pengaturan layanan", SlidersHorizontal)}
         {grupMenu.map((grup) => (
           <div key={grup} className="mt-5">
             <h2 className="px-3 pb-1.5 font-sans text-sm font-medium tracking-normal text-tulang/60">{grup}</h2>

@@ -37,6 +37,7 @@ export interface ProfilDesa {
   longitude: number | null;
   peta_url: string | null;
   periode_data: string | null;
+  layanan_warga_aktif?: boolean;
 }
 
 export interface Dusun {
@@ -160,12 +161,20 @@ export interface Berita {
   terbit: boolean;
 }
 
+export type JenisApbdes =
+  | "Pendapatan"
+  | "Belanja"
+  | "Pembiayaan"
+  | "Penerimaan Pembiayaan"
+  | "Pengeluaran Pembiayaan";
+
 export interface Apbdes {
   id: number;
   tahun: number;
-  jenis: "Pendapatan" | "Belanja" | "Pembiayaan";
+  jenis: JenisApbdes;
   uraian: string;
   anggaran: number;
+  anggaran_perubahan?: number | null;
   realisasi: number;
   urutan: number;
 }
@@ -209,12 +218,15 @@ export interface LayananSurat {
   urutan: number;
 }
 
+export type ModeFaq = "layanan" | "non-layanan" | "keduanya";
+
 export interface Faq {
   id: number;
   pertanyaan: string;
   jawaban: string;
   tautan: string | null;
   label_tautan: string | null;
+  tampil_di?: ModeFaq;
   urutan: number;
 }
 

@@ -18,6 +18,12 @@ const warnaStatus: Record<string, string> = {
   Ditolak: "bg-pasir text-bahaya",
 };
 
+const modeFaq: Record<string, { label: string; kelas: string }> = {
+  layanan: { label: "Mode layanan", kelas: "bg-pucuk text-hutan" },
+  "non-layanan": { label: "Non-layanan", kelas: "bg-pasir text-tinta" },
+  keduanya: { label: "Hybrid (keduanya)", kelas: "bg-jerami text-tinta" },
+};
+
 export const labelKolom = (menu: Menu, nama: string) =>
   menu.isian.find((i) => i.nama === nama)?.label ?? { dibuat_pada: "Masuk", kode: "Kode", nama: "Pemohon" }[nama] ?? nama;
 
@@ -35,6 +41,10 @@ export const LencanaStatus = ({ status }: { status: string }) => (
 export function Sel({ menu, baris, nama, opsi }: { menu: Menu; baris: Baris; nama: string; opsi: Opsi }): ReactNode {
   const v = baris[nama];
   if (nama === "status") return <LencanaStatus status={String(v)} />;
+  if (nama === "tampil_di") {
+    const info = modeFaq[String(v ?? "keduanya")] ?? modeFaq.keduanya;
+    return <Lencana className={info.kelas}>{info.label}</Lencana>;
+  }
   if (typeof v === "boolean") {
     const [ya, tidak] = labelYa[nama] ?? ["Ya", "Tidak"];
     return <Lencana className={v ? "bg-pucuk text-hutan" : "bg-pasir text-lumut"}>{v ? ya : tidak}</Lencana>;

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { FormLacak, FormPbb, FormPengaduan, FormSurat } from "@/components/situs/FormulirLayanan";
 import { JudulHalaman } from "@/components/situs/JudulHalaman";
 import { Kosong } from "@/components/situs/Kosong";
-import { ambil } from "@/lib/data/publik";
+import { ambil, ambilProfil } from "@/lib/data/publik";
 
 export const metadata: Metadata = {
   title: "Layanan warga",
@@ -12,7 +12,23 @@ export const metadata: Metadata = {
 const dua = "wadah grid gap-8 lg:grid-cols-[1fr_2fr] lg:gap-16";
 
 export default async function HalamanLayanan() {
-  const [semua, dusun] = await Promise.all([ambil("layanan_surat"), ambil("dusun")]);
+  const [profil, semua, dusun] = await Promise.all([ambilProfil(), ambil("layanan_surat"), ambil("dusun")]);
+
+  if (!profil.layanan_warga_aktif) {
+    return (
+      <>
+        <JudulHalaman judul="Layanan warga">
+          Pengurusan surat, pengaduan, dan informasi PBB Desa Nanggewer.
+        </JudulHalaman>
+        <section className="wadah pb-20">
+          <Kosong judul="Layanan warga daring sedang dinonaktifkan sementara">
+            Untuk pengajuan surat keterangan, penyampaian aspirasi, atau pengecekan PBB, silakan datang langsung ke Kantor {profil.nama} pada jam pelayanan.
+          </Kosong>
+        </section>
+      </>
+    );
+  }
+
   const layanan = semua.filter((l) => l.aktif);
 
   return (

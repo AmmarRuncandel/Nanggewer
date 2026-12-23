@@ -1,6 +1,7 @@
-import { FileText, MapPinned, MessageSquareText, ReceiptText, Search } from "lucide-react";
+import { FileText, Landmark, MapPinned, MessageSquareText, Mountain, ReceiptText, Search, ShoppingBasket, Users } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { FaWhatsapp } from "react-icons/fa6";
 import { BatangGender, Legenda } from "@/components/situs/Grafik";
 import { HeroKampung } from "@/components/situs/HeroKampung";
 import { DaftarLiputan } from "@/components/situs/DaftarLiputan";
@@ -8,13 +9,20 @@ import { GambarProduk } from "@/components/situs/GambarProduk";
 import { GambarWisata } from "@/components/situs/GambarWisata";
 import { KartuBerita } from "@/components/situs/KartuBerita";
 import { ambil, ambilProfil } from "@/lib/data/publik";
-import { angka } from "@/lib/format";
+import { angka, nomorWa } from "@/lib/format";
 
 const layanan = [
   { href: "/layanan#surat", Ikon: FileText, judul: "Ajukan surat", isi: "SKTM dan keterangan belum kawin" },
   { href: "/layanan#lacak", Ikon: Search, judul: "Lacak permohonan", isi: "Cek status dengan kode Anda" },
   { href: "/layanan#pengaduan", Ikon: MessageSquareText, judul: "Tulis pengaduan", isi: "Boleh tanpa menyebut nama" },
   { href: "/layanan#pbb", Ikon: ReceiptText, judul: "Cek PBB", isi: "Cari tagihan dengan NOP" },
+];
+
+const fiturPublik = [
+  { href: "/transparansi", Ikon: Landmark, judul: "Transparansi APBDes", isi: "Anggaran dan realisasi desa" },
+  { href: "/penduduk", Ikon: Users, judul: "Data penduduk", isi: "Statistik warga dan wilayah" },
+  { href: "/wisata", Ikon: Mountain, judul: "Wisata desa", isi: "Destinasi alam Nanggewer" },
+  { href: "/umkm", Ikon: ShoppingBasket, judul: "Produk UMKM", isi: "Olahan dan hasil tani warga" },
 ];
 
 export default async function Beranda() {
@@ -35,6 +43,8 @@ export default async function Beranda() {
   const keluarga = dusun.reduce((n, d) => n + d.jumlah_kk, 0);
   const unggulan = produk.filter((p) => p.unggulan).slice(0, 4);
   const [utama, ...lainnya] = wisata.slice(0, 3);
+  const barFitur = profil.layanan_warga_aktif ? layanan : fiturPublik;
+  const waKantor = nomorWa(profil.whatsapp);
 
   return (
     <>
@@ -52,9 +62,9 @@ export default async function Beranda() {
         <svg viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden className="pointer-events-none absolute inset-x-0 bottom-full z-10 h-5 w-full translate-y-px md:h-8">
           <path d="M0 30C180 4 380 2 600 22S1040 48 1440 12V48H0Z" className="fill-hutan" />
         </svg>
-        <h2 id="judul-layanan" className="sr-only">Layanan warga</h2>
+        <h2 id="judul-layanan" className="sr-only">{profil.layanan_warga_aktif ? "Layanan warga" : "Informasi desa"}</h2>
         <ul className="wadah flex flex-col gap-5 pt-5 pb-10 sm:grid sm:grid-cols-2 lg:flex lg:flex-row lg:justify-between">
-          {layanan.map(({ href, Ikon, judul, isi }) => (
+          {barFitur.map(({ href, Ikon, judul, isi }) => (
             <li key={href}>
               <Link href={href} className="group flex items-center gap-3.5 rounded-full">
                 <span className="grid size-12 shrink-0 place-items-center rounded-full bg-tulang/10 text-padi transition-colors group-hover:bg-padi group-hover:text-hutan">
@@ -233,16 +243,31 @@ export default async function Beranda() {
               </div>
             ))}
           </dl>
-          {profil.latitude != null && profil.longitude != null && (
-            <a
-              href={`https://www.google.com/maps?q=${profil.latitude},${profil.longitude}&z=17`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="tombol tombol-utama mt-7"
-            >
-              <MapPinned aria-hidden className="size-5" />
-              Buka di Google Maps
-            </a>
+          {( (profil.latitude != null && profil.longitude != null) || waKantor ) && (
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              {profil.latitude != null && profil.longitude != null && (
+                <a
+                  href={`https://www.google.com/maps?q=${profil.latitude},${profil.longitude}&z=17`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="tombol tombol-utama"
+                >
+                  <MapPinned aria-hidden className="size-5" />
+                  Buka di Google Maps
+                </a>
+              )}
+              {waKantor && (
+                <a
+                  href={`https://wa.me/${waKantor}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="tombol tombol-garis"
+                >
+                  <FaWhatsapp aria-hidden className="size-5 text-daun" />
+                  Hubungi via WhatsApp
+                </a>
+              )}
+            </div>
           )}
         </div>
         {profil.peta_url && (

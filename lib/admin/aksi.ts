@@ -4,7 +4,8 @@ import { refresh, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { modePratinjau, supabaseSiap, supabaseUrl } from "@/lib/supabase/konfigurasi";
 import { klienSesi } from "@/lib/supabase/server";
-import { cariMenu, type Menu } from "./menu";
+import { cariMenu, MENU_LAYANAN, type Menu } from "./menu";
+import { ambilProfil } from "@/lib/data/publik";
 import { sesiAdmin } from "./sesi";
 import { susunBaris } from "./validasi";
 
@@ -67,9 +68,15 @@ function jelaskan(kode: string | undefined, menu: Menu): HasilAksi {
 export async function simpan(kunci: string, id: number | null, nilai: Record<string, unknown>): Promise<HasilAksi> {
   const menu = cariMenu(kunci);
   if (!menu) return { galat: "Menu tidak dikenal." };
-  if (id === null && (menu.kotakMasuk || menu.tunggal)) return { galat: "Data ini tidak bisa ditambah dari sini." };
+  if (id === null && (menu.kotakMasuk || menu.tunggal || menu.tanpaTambah)) return { galat: "Data ini tidak bisa ditambah dari sini." };
   const ditolak = await alasanDitolak();
   if (ditolak) return { galat: ditolak };
+  if (MENU_LAYANAN.has(kunci)) {
+    const profil = await ambilProfil();
+    if (!profil.layanan_warga_aktif) {
+      return { galat: "Fitur layanan warga sedang dikunci. Aktifkan di Profil desa > Pengaturan Layanan." };
+    }
+  }
 
   const { baris, kolom } = susunBaris(menu, nilai, asalUnggahan);
   if (Object.keys(kolom).length) return { kolom };
@@ -90,9 +97,15 @@ export async function simpan(kunci: string, id: number | null, nilai: Record<str
 
 export async function hapus(kunci: string, id: number): Promise<HasilAksi> {
   const menu = cariMenu(kunci);
-  if (!menu || menu.tunggal) return { galat: "Data ini tidak bisa dihapus." };
+  if (!menu || menu.tunggal || menu.tanpaTambah) return { galat: "Data ini tidak bisa dihapus." };
   const ditolak = await alasanDitolak();
   if (ditolak) return { galat: ditolak };
+  if (MENU_LAYANAN.has(kunci)) {
+    const profil = await ambilProfil();
+    if (!profil.layanan_warga_aktif) {
+      return { galat: "Fitur layanan warga sedang dikunci. Aktifkan di Profil desa > Pengaturan Layanan." };
+    }
+  }
 
   const { error } = await (await klienSesi()).from(menu.tabel).delete().eq("id", id);
   if (error) {
@@ -101,6 +114,29 @@ export async function hapus(kunci: string, id: number): Promise<HasilAksi> {
   }
   updateTag(menu.tabel);
   if (menu.tabel === "lembaga") updateTag("lembaga_anggota");
+  refresh();
+  return { ok: true };
+}
+
+export async function aturLayananWarga(aktif: boolean): Promise<HasilAksi> {
+  const ditolak = await alasanDitolak();
+  if (ditolak) return { galat: ditolak };
+
+  const { data, error } = await (await klienSesi())
+    .from("profil_desa")
+    .update({ layanan_warga_aktif: aktif })
+    .eq("id", 1)
+    .select("id");
+  if (error) {
+    console.error("[admin] gagal mengubah pengaturan layanan warga:", error.message);
+    if (error.code === "PGRST204" || error.code === "PGRST205") {
+      return { galat: "Kolom layanan_warga_aktif belum ada. Jalankan db/06_apbdes_tahap_dan_layanan.sql di Supabase." };
+    }
+    return { galat: "Pengaturan belum tersimpan. Periksa sambungan lalu coba lagi." };
+  }
+  if (!data.length) return { galat: "Data profil desa belum ada di Supabase." };
+
+  updateTag("profil_desa");
   refresh();
   return { ok: true };
 }

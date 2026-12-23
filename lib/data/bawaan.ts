@@ -244,6 +244,7 @@ export const dataBawaan: Data = {
       longitude: 108.1616425,
       peta_url: "/desa/peta.webp",
       periode_data: "November 2026",
+      layanan_warga_aktif: false,
     },
   ],
 
@@ -401,15 +402,23 @@ export const dataBawaan: Data = {
   ]),
 
   faq: bernomor([
-    { pertanyaan: "Bagaimana cara mengajukan surat?", jawaban: "Pilih jenis surat, isi data diri, lalu simpan kode permohonannya. Petugas menghubungi Anda lewat WhatsApp.", tautan: "/layanan#surat", label_tautan: "Buka formulir surat" },
-    { pertanyaan: "Di mana melihat status permohonan saya?", jawaban: "Masukkan kode yang Anda terima saat mengirim surat atau pengaduan.", tautan: "/layanan#lacak", label_tautan: "Lacak permohonan" },
-    { pertanyaan: "Bagaimana menyampaikan pengaduan?", jawaban: "Tulis kejadian dan lokasinya di formulir pengaduan. Nama dan nomor WhatsApp boleh dikosongkan.", tautan: "/layanan#pengaduan", label_tautan: "Tulis pengaduan" },
-    { pertanyaan: "Di mana kantor desa?", jawaban: "Jl. Nanggewer No. 17, Kecamatan Pagerageung, Kabupaten Tasikmalaya.", tautan: "/#kantor", label_tautan: "Lihat peta" },
+    { pertanyaan: "Bagaimana cara mengajukan surat?", jawaban: "Pilih jenis surat, isi data diri, lalu simpan kode permohonannya. Petugas menghubungi Anda lewat WhatsApp.", tautan: "/layanan#surat", label_tautan: "Buka formulir surat", tampil_di: "layanan" },
+    { pertanyaan: "Di mana melihat status permohonan saya?", jawaban: "Masukkan kode yang Anda terima saat mengirim surat atau pengaduan.", tautan: "/layanan#lacak", label_tautan: "Lacak permohonan", tampil_di: "layanan" },
+    { pertanyaan: "Bagaimana menyampaikan pengaduan?", jawaban: "Tulis kejadian dan lokasinya di formulir pengaduan. Nama dan nomor WhatsApp boleh dikosongkan.", tautan: "/layanan#pengaduan", label_tautan: "Tulis pengaduan", tampil_di: "layanan" },
+    { pertanyaan: "Di mana kantor desa?", jawaban: "Jl. Nanggewer No. 17, Kecamatan Pagerageung, Kabupaten Tasikmalaya.", tautan: "/#kantor", label_tautan: "Lihat peta", tampil_di: "keduanya" },
+    { pertanyaan: "Bagaimana cara mengurus surat secara langsung?", jawaban: "Silakan datang langsung ke Kantor Desa Nanggewer pada jam pelayanan dengan membawa KTP dan Kartu Keluarga.", tautan: "/#kantor", label_tautan: "Lihat lokasi kantor", tampil_di: "non-layanan" },
+    { pertanyaan: "Di mana melihat transparansi anggaran dan pembangunan desa?", jawaban: "Rincian APBDes (Awal, Perubahan, Realisasi) dan progres pembangunan dapat dilihat langsung di menu Transparansi.", tautan: "/transparansi", label_tautan: "Buka Transparansi", tampil_di: "non-layanan" },
+    { pertanyaan: "Bagaimana menghubungi perangkat desa di jam kerja?", jawaban: "Anda dapat menghubungi nomor telepon atau WhatsApp resmi kantor desa yang tertera pada bagian bawah beranda.", tautan: "/#kantor", label_tautan: "Kontak kantor desa", tampil_di: "non-layanan" },
   ]),
 
   // Belum ada di dokumen desa. Diisi lewat halaman admin.
   berita: [],
-  apbdes: [],
+  apbdes: [
+    { id: 1, tahun: 2026, jenis: "Pendapatan", uraian: "Pendapatan Desa (Perdes No. 8 Tahun 2025)", anggaran: 1600468000, anggaran_perubahan: null, realisasi: 0, urutan: 1 },
+    { id: 2, tahun: 2026, jenis: "Belanja", uraian: "Belanja Desa (Perdes No. 8 Tahun 2025)", anggaran: 1529077915, anggaran_perubahan: null, realisasi: 0, urutan: 2 },
+    { id: 3, tahun: 2026, jenis: "Penerimaan Pembiayaan", uraian: "Penerimaan Pembiayaan (Perdes No. 8 Tahun 2025)", anggaran: 5609915, anggaran_perubahan: null, realisasi: 0, urutan: 3 },
+    { id: 4, tahun: 2026, jenis: "Pengeluaran Pembiayaan", uraian: "Pengeluaran Pembiayaan (Perdes No. 8 Tahun 2025)", anggaran: 77000000, anggaran_perubahan: null, realisasi: 0, urutan: 4 },
+  ],
   pembangunan: [],
   produk_hukum: [],
   galeri: [],

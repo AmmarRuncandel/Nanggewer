@@ -2,8 +2,9 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { PanelData } from "@/components/admin/PanelData";
 import { barisAdmin } from "@/lib/admin/data";
-import { cariMenu } from "@/lib/admin/menu";
+import { cariMenu, MENU_LAYANAN } from "@/lib/admin/menu";
 import { boleh, sesiAdmin } from "@/lib/admin/sesi";
+import { ambilProfil } from "@/lib/data/publik";
 
 // Menunggu pemeriksaan sesi lebih dulu, jadi tidak dituntut tampil seketika.
 export const instant = false;
@@ -26,7 +27,12 @@ async function Isi({ params }: Props) {
   const urut = [{ kolom: "urutan", naik: true }];
   const opsi = (tipe: string, tabel: string) =>
     menu.isian.some((i) => i.tipe === tipe) ? barisAdmin({ tabel, urut }) : { baris: [] };
-  const [data, lembaga, dusun] = await Promise.all([barisAdmin(menu), opsi("lembaga", "lembaga"), opsi("kampung", "dusun")]);
+  const [data, lembaga, dusun, profil] = await Promise.all([
+    barisAdmin(menu),
+    opsi("lembaga", "lembaga"),
+    opsi("kampung", "dusun"),
+    ambilProfil(),
+  ]);
 
   return (
     <PanelData
@@ -34,6 +40,7 @@ async function Isi({ params }: Props) {
       kunci={menu.kunci}
       baris={data.baris}
       galat={data.galat}
+      terkunci={MENU_LAYANAN.has(menu.kunci) && !profil.layanan_warga_aktif}
       opsi={{
         lembaga: lembaga.baris.map((l) => ({ id: l.id, nama: String(l.singkatan) })),
         kampung: dusun.baris.map((d) => String(d.nama)),

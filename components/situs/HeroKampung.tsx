@@ -131,8 +131,8 @@ export function HeroKampung({ nama, motto, artiMotto, lokasi, dusun, foto }: Pro
   // Teks dan kartu boleh menimpa gunung bayangan, tetapi tidak petak kampung yang bergaris.
   return (
     <section ref={hero} className="relative flex min-h-[calc(104svh-4rem)] flex-col overflow-hidden md:min-h-[calc(104svh-4.5rem)]">
-      <div className="wadah pointer-events-none relative z-10 grid items-center gap-3 pt-5 md:grid-cols-[minmax(0,39rem)_19rem] md:gap-8 md:pt-[min(7svh,4.5rem)] lg:gap-14">
-        <div className="pointer-events-auto">
+      <div className="pointer-events-none relative z-10 grid w-full items-center gap-4 pl-5 pr-4 pt-5 md:grid-cols-[minmax(0,1fr)_19rem] md:gap-8 md:pl-[max(2rem,calc((100vw-76rem)/2+2rem))] md:pr-[max(1.5rem,calc((100vw-76rem)/2-3.5rem))] md:pt-[min(7svh,4.5rem)] lg:grid-cols-[minmax(0,1fr)_21rem] lg:gap-14 lg:pr-[max(1.5rem,calc((100vw-76rem)/2-4.5rem))]">
+        <div className="pointer-events-auto max-w-2xl">
           <h1 className="text-[clamp(2.5rem,min(0.9rem+5.6vw,12.5svh),5.75rem)] md:whitespace-nowrap md:text-[clamp(3rem,min(6vw,11svh),5.25rem)] font-bold leading-[0.95] text-hutan">{nama}</h1>
           <p className="mt-3 text-base leading-snug md:mt-4 md:text-lg xl:text-xl xl:leading-normal md:[@media(max-height:720px)]:text-base">
             Satu desa dengan lima kampung di kaki Gunung Cakrabuana, {lokasi}. <span className="max-sm:hidden">
@@ -147,7 +147,7 @@ export function HeroKampung({ nama, motto, artiMotto, lokasi, dusun, foto }: Pro
           <div
             {...tahan}
             aria-live={dipilihSendiri ? "polite" : "off"}
-            className="pointer-events-auto rounded-panel border border-garis bg-gading p-3.5 md:p-4"
+            className="pointer-events-auto w-full rounded-panel border border-garis bg-gading p-3.5 md:justify-self-end md:p-4"
           >
             <div className="grid">
               {/* Salinan tak terlihat menjaga tinggi kartu tetap sama saat kampung berganti. */}
