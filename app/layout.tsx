@@ -46,7 +46,9 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon.ico", sizes: "16x16 32x32 48x48" },
+      { url: "/desa/ikon-16.png", sizes: "16x16", type: "image/png" },
+      { url: "/desa/ikon-32.png", sizes: "32x32", type: "image/png" },
       { url: "/desa/ikon-48.png", sizes: "48x48", type: "image/png" },
       { url: "/desa/ikon-96.png", sizes: "96x96", type: "image/png" },
       { url: "/desa/ikon-192.png", sizes: "192x192", type: "image/png" },
