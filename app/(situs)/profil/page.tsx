@@ -46,7 +46,7 @@ export default async function HalamanProfil() {
             <p className="mt-5 text-lumut">Disusun berdasarkan cerita lisan para orang tua.</p>
           </div>
           <aside className="self-start rounded-panel bg-gading p-7">
-            <Image src="/desa/icon.png" alt="Lambang Desa Nanggewer" width={1062} height={1190} className="mx-auto h-56 w-auto" />
+            <Image src="/desa/lambang.png" alt="Lambang Desa Nanggewer" width={412} height={502} className="mx-auto h-56 w-auto" />
             <h3 className="mt-6 text-2xl">{profil.motto}</h3>
             {profil.arti_motto && <p className="mt-1 text-lumut">{profil.arti_motto}</p>}
             <ul className="mt-5 divide-y divide-garis border-t border-garis">
