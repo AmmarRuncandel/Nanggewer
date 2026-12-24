@@ -31,6 +31,7 @@ export function DataTerstruktur({ profil }: { profil: ProfilDesa }) {
         name: `${profil.nama}, Tasikmalaya`,
         alternateName: ["Nanggewer", "Desa Nanggewer", "Nanggewer Tasikmalaya", "Desa Nanggewer Pagerageung"],
         inLanguage: "id-ID",
+        image: urlPenuh(GAMBAR_BAGIKAN.url),
         publisher: { "@id": `${URL_SITUS}/#pemdes` },
       },
       {
