@@ -4,11 +4,14 @@ import { GambarWisata } from "@/components/situs/GambarWisata";
 import { JudulHalaman } from "@/components/situs/JudulHalaman";
 import { ambil } from "@/lib/data/publik";
 import { angka } from "@/lib/format";
+import { metaHalaman } from "@/lib/situs";
 
-export const metadata: Metadata = {
-  title: "Wisata",
-  description: "Tempat wisata alam di Desa Nanggewer, lengkap dengan lokasi dan cara ke sana.",
-};
+export const metadata: Metadata = metaHalaman({
+  judul: "Wisata Desa Nanggewer",
+  deskripsi:
+    "Tempat wisata alam di Desa Nanggewer, Pagerageung, Tasikmalaya di kaki Gunung Cakrabuana, lengkap dengan lokasi dan cara ke sana.",
+  jalur: "/wisata",
+});
 
 export default async function HalamanWisata() {
   const [wisata, galeri] = await Promise.all([ambil("wisata"), ambil("galeri")]);

@@ -179,6 +179,14 @@ export interface Apbdes {
   urutan: number;
 }
 
+/** Keterangan per tahun anggaran: dasar penetapan dan tanggal data realisasi. */
+export interface ApbdesTahun {
+  tahun: number;
+  dasar_awal: string | null;
+  dasar_perubahan: string | null;
+  realisasi_per: string | null;
+}
+
 export interface Pembangunan {
   id: number;
   judul: string;
@@ -254,6 +262,7 @@ export interface TabelPublik {
   produk: Produk;
   berita: Berita;
   apbdes: Apbdes;
+  apbdes_tahun: ApbdesTahun;
   pembangunan: Pembangunan;
   produk_hukum: ProdukHukum;
   galeri: Galeri;

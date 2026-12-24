@@ -3,11 +3,14 @@ import { DaftarHukum } from "@/components/situs/DaftarHukum";
 import { JudulHalaman } from "@/components/situs/JudulHalaman";
 import { Kosong } from "@/components/situs/Kosong";
 import { ambil } from "@/lib/data/publik";
+import { metaHalaman } from "@/lib/situs";
 
-export const metadata: Metadata = {
-  title: "Produk hukum",
-  description: "Peraturan Desa, Peraturan Kepala Desa, dan Keputusan Kepala Desa Nanggewer.",
-};
+export const metadata: Metadata = metaHalaman({
+  judul: "Produk hukum desa",
+  deskripsi:
+    "Peraturan Desa, Peraturan Kepala Desa, dan Keputusan Kepala Desa Nanggewer, Kecamatan Pagerageung, Kabupaten Tasikmalaya.",
+  jalur: "/produk-hukum",
+});
 
 export default async function HalamanProdukHukum() {
   const hukum = await ambil("produk_hukum");

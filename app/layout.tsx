@@ -1,19 +1,49 @@
 import type { Metadata, Viewport } from "next";
 import { Gabarito, Hanken_Grotesk } from "next/font/google";
 import { Gerak } from "@/components/ui/Gerak";
+import { DESKRIPSI_UTAMA, JUDUL_UTAMA, KATA_KUNCI, NAMA_SITUS, URL_SITUS } from "@/lib/situs";
 import "./globals.css";
 
 const gabarito = Gabarito({ subsets: ["latin"], variable: "--font-gabarito" });
 const hanken = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-hanken" });
 
+const verifikasiGoogle = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
+const verifikasiBing = process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION?.trim();
+
 export const metadata: Metadata = {
+  metadataBase: new URL(URL_SITUS),
   title: {
-    default: "Desa Nanggewer, Kecamatan Pagerageung, Tasikmalaya",
-    template: "%s | Desa Nanggewer",
+    default: JUDUL_UTAMA,
+    template: "%s | Desa Nanggewer, Tasikmalaya",
   },
-  description:
-    "Situs resmi Pemerintah Desa Nanggewer, Kecamatan Pagerageung, Kabupaten Tasikmalaya: layanan surat, pengaduan, data penduduk, pemerintahan, wisata, dan UMKM desa.",
-  icons: { icon: "/desa/lambang.png" },
+  description: DESKRIPSI_UTAMA,
+  applicationName: NAMA_SITUS,
+  keywords: KATA_KUNCI,
+  authors: [{ name: "Pemerintah Desa Nanggewer", url: URL_SITUS }],
+  creator: "Pemerintah Desa Nanggewer",
+  publisher: "Pemerintah Desa Nanggewer",
+  category: "government",
+  alternates: { canonical: "/" },
+  formatDetection: { telephone: false, email: false, address: false },
+  openGraph: {
+    type: "website",
+    locale: "id_ID",
+    siteName: "Desa Nanggewer, Tasikmalaya",
+    url: "/",
+    title: JUDUL_UTAMA,
+    description: DESKRIPSI_UTAMA,
+  },
+  twitter: { card: "summary_large_image", title: JUDUL_UTAMA, description: DESKRIPSI_UTAMA },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+  },
+  verification: {
+    google: verifikasiGoogle || undefined,
+    other: verifikasiBing ? { "msvalidate.01": verifikasiBing } : undefined,
+  },
+  icons: { icon: "/desa/lambang.png", apple: "/desa/lambang.png" },
 };
 
 export const viewport: Viewport = { themeColor: "#f5f3e8" };

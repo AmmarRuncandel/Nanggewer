@@ -2,11 +2,14 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { JudulHalaman } from "@/components/situs/JudulHalaman";
 import { kreditFoto } from "@/lib/foto-contoh";
+import { metaHalaman } from "@/lib/situs";
 
-export const metadata: Metadata = {
-  title: "Kredit foto",
-  description: "Pembuat dan lisensi foto ilustrasi di situs Desa Nanggewer.",
-};
+export const metadata: Metadata = metaHalaman({
+  judul: "Kredit foto",
+  deskripsi:
+    "Pembuat dan lisensi foto ilustrasi yang dipakai di situs Desa Nanggewer, Tasikmalaya.",
+  jalur: "/kredit-foto",
+});
 
 export default function HalamanKredit() {
   return (

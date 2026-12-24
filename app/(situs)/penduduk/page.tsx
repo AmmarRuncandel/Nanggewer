@@ -3,11 +3,14 @@ import { BatangDatar, BatangGender, Legenda, PiramidaUmur } from "@/components/s
 import { JudulHalaman } from "@/components/situs/JudulHalaman";
 import { ambil, ambilProfil } from "@/lib/data/publik";
 import { angka, persen } from "@/lib/format";
+import { metaHalaman } from "@/lib/situs";
 
-export const metadata: Metadata = {
-  title: "Data penduduk",
-  description: "Jumlah penduduk Desa Nanggewer menurut kampung, umur, pendidikan, dan pekerjaan.",
-};
+export const metadata: Metadata = metaHalaman({
+  judul: "Data penduduk",
+  deskripsi:
+    "Jumlah penduduk Desa Nanggewer, Tasikmalaya menurut kampung, jenis kelamin, umur, pendidikan, dan pekerjaan.",
+  jalur: "/penduduk",
+});
 
 export default async function HalamanPenduduk() {
   const [profil, dusun, statistik] = await Promise.all([ambilProfil(), ambil("dusun"), ambil("statistik")]);

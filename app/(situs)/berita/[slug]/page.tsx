@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ambil } from "@/lib/data/publik";
 import { tanggal } from "@/lib/format";
+import { jsonLd, URL_SITUS, urlPenuh } from "@/lib/situs";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -15,15 +16,25 @@ async function cari(slug: string) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const berita = await cari((await params).slug);
-  if (!berita) return { title: "Berita tidak ditemukan" };
+  if (!berita) return { title: "Berita tidak ditemukan", robots: { index: false } };
+  const jalur = `/berita/${berita.slug}`;
   return {
     title: berita.judul,
     description: berita.ringkasan,
+    alternates: { canonical: jalur },
     openGraph: {
+      type: "article",
+      locale: "id_ID",
+      siteName: "Desa Nanggewer, Tasikmalaya",
+      url: jalur,
       title: berita.judul,
       description: berita.ringkasan,
+      publishedTime: berita.tanggal,
+      authors: berita.penulis ? [berita.penulis] : undefined,
+      section: berita.kategori,
       images: berita.foto_url ? [berita.foto_url] : undefined,
     },
+    twitter: { card: "summary_large_image", title: berita.judul, description: berita.ringkasan },
   };
 }
 
@@ -47,6 +58,22 @@ async function Isi({ params }: Props) {
 
   return (
     <article className="mt-5 max-w-3xl">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={jsonLd({
+          "@context": "https://schema.org",
+          "@type": "NewsArticle",
+          headline: b.judul,
+          description: b.ringkasan,
+          datePublished: b.tanggal,
+          articleSection: b.kategori,
+          inLanguage: "id-ID",
+          mainEntityOfPage: urlPenuh(`/berita/${b.slug}`),
+          image: b.foto_url ? [b.foto_url.startsWith("/") ? urlPenuh(b.foto_url) : b.foto_url] : [urlPenuh("/opengraph-image")],
+          author: b.penulis ? { "@type": "Person", name: b.penulis } : { "@id": `${URL_SITUS}/#pemdes` },
+          publisher: { "@id": `${URL_SITUS}/#pemdes` },
+        })}
+      />
       <h1 className="text-[clamp(2rem,1.4rem+2.6vw,3.25rem)] font-bold text-hutan">{b.judul}</h1>
       <p className="mt-4 text-lumut">
         {b.kategori}, <time dateTime={b.tanggal}>{tanggal(b.tanggal)}</time>

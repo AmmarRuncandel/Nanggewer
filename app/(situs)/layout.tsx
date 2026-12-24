@@ -1,5 +1,6 @@
 import { ambil, ambilProfil } from "@/lib/data/publik";
 import { Bantuan } from "@/components/situs/Bantuan";
+import { DataTerstruktur } from "@/components/situs/DataTerstruktur";
 import { KakiSitus } from "@/components/situs/KakiSitus";
 import { KepalaSitus } from "@/components/situs/KepalaSitus";
 
@@ -13,6 +14,7 @@ export default async function LayoutSitus({ children }: { children: React.ReactN
 
   return (
     <>
+      <DataTerstruktur profil={profil} />
       <a href="#isi" className="tombol tombol-padi fixed left-4 top-3 z-60 -translate-y-20 focus:translate-y-0">
         Lewati ke isi
       </a>

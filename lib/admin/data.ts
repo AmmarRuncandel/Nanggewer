@@ -2,6 +2,7 @@ import "server-only";
 import { dataBawaan } from "@/lib/data/bawaan";
 import { modePratinjau } from "@/lib/supabase/konfigurasi";
 import { klienSesi } from "@/lib/supabase/server";
+import type { Apbdes, ApbdesTahun } from "@/lib/data/tipe";
 import type { Menu } from "./menu";
 import { boleh, sesiAdmin } from "./sesi";
 
@@ -42,4 +43,19 @@ export async function kirimanTerakhir(tabel: "permohonan_surat" | "pengaduan"): 
   const supabase = await klienSesi();
   const { data } = await supabase.from(tabel).select("*").order("dibuat_pada", { ascending: false }).limit(5);
   return (data ?? []) as Baris[];
+}
+
+/** Semua baris APBDes dan keterangan per tahun, untuk form komponen tetap. */
+export async function apbdesAdmin(): Promise<{ baris: Apbdes[]; tahun: ApbdesTahun[]; galat?: string }> {
+  if (!boleh(await sesiAdmin())) return { baris: [], tahun: [] };
+  if (modePratinjau) return { baris: dataBawaan.apbdes, tahun: dataBawaan.apbdes_tahun };
+
+  const supabase = await klienSesi();
+  const [baris, tahun] = await Promise.all([
+    supabase.from("apbdes").select("*").order("tahun", { ascending: false }).order("urutan"),
+    supabase.from("apbdes_tahun").select("tahun, dasar_awal, dasar_perubahan, realisasi_per"),
+  ]);
+  if (baris.error) return { baris: [], tahun: [], galat: baris.error.message };
+  // Tabel apbdes_tahun baru ada setelah db/08 dijalankan; form tetap bisa dibuka tanpanya.
+  return { baris: baris.data as Apbdes[], tahun: (tahun.data ?? []) as ApbdesTahun[] };
 }

@@ -3,11 +3,14 @@ import { FormLacak, FormPbb, FormPengaduan, FormSurat } from "@/components/situs
 import { JudulHalaman } from "@/components/situs/JudulHalaman";
 import { Kosong } from "@/components/situs/Kosong";
 import { ambil, ambilProfil } from "@/lib/data/publik";
+import { metaHalaman } from "@/lib/situs";
 
-export const metadata: Metadata = {
-  title: "Layanan warga",
-  description: "Ajukan surat, lacak permohonan, sampaikan pengaduan, dan cek PBB di Desa Nanggewer.",
-};
+export const metadata: Metadata = metaHalaman({
+  judul: "Layanan warga",
+  deskripsi:
+    "Ajukan surat keterangan, lacak permohonan, sampaikan pengaduan, dan cek tagihan PBB secara daring di Desa Nanggewer, Pagerageung, Tasikmalaya.",
+  jalur: "/layanan",
+});
 
 const dua = "wadah grid gap-8 lg:grid-cols-[1fr_2fr] lg:gap-16";
 

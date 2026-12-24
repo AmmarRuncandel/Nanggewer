@@ -1,4 +1,5 @@
 import { FileText, Landmark, MapPinned, MessageSquareText, Mountain, ReceiptText, Search, ShoppingBasket, Users } from "lucide-react";
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { FaWhatsapp } from "react-icons/fa6";
@@ -10,6 +11,13 @@ import { GambarWisata } from "@/components/situs/GambarWisata";
 import { KartuBerita } from "@/components/situs/KartuBerita";
 import { ambil, ambilProfil } from "@/lib/data/publik";
 import { angka, nomorWa } from "@/lib/format";
+import { DESKRIPSI_UTAMA, JUDUL_UTAMA, PETA_KANTOR } from "@/lib/situs";
+
+export const metadata: Metadata = {
+  title: { absolute: `${JUDUL_UTAMA} | Situs Resmi Desa` },
+  description: DESKRIPSI_UTAMA,
+  alternates: { canonical: "/" },
+};
 
 const layanan = [
   { href: "/layanan#surat", Ikon: FileText, judul: "Ajukan surat", isi: "SKTM dan keterangan belum kawin" },
@@ -243,19 +251,11 @@ export default async function Beranda() {
               </div>
             ))}
           </dl>
-          {( (profil.latitude != null && profil.longitude != null) || waKantor ) && (
-            <div className="mt-7 flex flex-wrap items-center gap-3">
-              {profil.latitude != null && profil.longitude != null && (
-                <a
-                  href={`https://www.google.com/maps?q=${profil.latitude},${profil.longitude}&z=17`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="tombol tombol-utama"
-                >
-                  <MapPinned aria-hidden className="size-5" />
-                  Buka di Google Maps
-                </a>
-              )}
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+              <a href={PETA_KANTOR} target="_blank" rel="noopener noreferrer" className="tombol tombol-utama">
+                <MapPinned aria-hidden className="size-5" />
+                Buka di Google Maps
+              </a>
               {waKantor && (
                 <a
                   href={`https://wa.me/${waKantor}`}
@@ -267,8 +267,7 @@ export default async function Beranda() {
                   Hubungi via WhatsApp
                 </a>
               )}
-            </div>
-          )}
+          </div>
         </div>
         {profil.peta_url && (
           <Link href="/profil#wilayah" className="block overflow-hidden rounded-panel border border-garis">

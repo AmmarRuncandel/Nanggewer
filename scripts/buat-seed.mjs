@@ -17,7 +17,7 @@ const blok = Object.entries(dataBawaan).map(([tabel, baris]) => {
   const kolom = Object.keys(baris[0]);
   const isi = baris.map((b) => `  (${kolom.map((k) => nilai(b[k])).join(", ")})`).join(",\n");
   const urut =
-    tabel === "profil_desa"
+    tabel === "profil_desa" || !kolom.includes("id")
       ? ""
       : `\nselect setval(pg_get_serial_sequence('public.${tabel}', 'id'), (select max(id) from public.${tabel}));`;
   return `insert into public.${tabel} (${kolom.join(", ")}) values\n${isi}\non conflict do nothing;${urut}`;

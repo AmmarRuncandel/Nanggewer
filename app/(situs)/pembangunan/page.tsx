@@ -5,11 +5,14 @@ import { JudulHalaman } from "@/components/situs/JudulHalaman";
 import { Kosong } from "@/components/situs/Kosong";
 import { ambil } from "@/lib/data/publik";
 import { rupiah } from "@/lib/format";
+import { metaHalaman } from "@/lib/situs";
 
-export const metadata: Metadata = {
-  title: "Pembangunan — Transparansi",
-  description: "Daftar kegiatan pembangunan dan realisasi infrastruktur di Desa Nanggewer.",
-};
+export const metadata: Metadata = metaHalaman({
+  judul: "Pembangunan desa",
+  deskripsi:
+    "Daftar kegiatan pembangunan dan infrastruktur Desa Nanggewer, Tasikmalaya, lengkap dengan lokasi, anggaran, sumber dana, dan progres.",
+  jalur: "/pembangunan",
+});
 
 export default async function HalamanPembangunan() {
   const pembangunan = await ambil("pembangunan");

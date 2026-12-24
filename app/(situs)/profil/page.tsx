@@ -4,11 +4,14 @@ import { JudulHalaman } from "@/components/situs/JudulHalaman";
 import { ambil, ambilProfil } from "@/lib/data/publik";
 import type { Fasilitas } from "@/lib/data/tipe";
 import { angka } from "@/lib/format";
+import { metaHalaman } from "@/lib/situs";
 
-export const metadata: Metadata = {
-  title: "Profil desa",
-  description: "Sejarah, lambang, wilayah, dan sarana Desa Nanggewer, Kecamatan Pagerageung.",
-};
+export const metadata: Metadata = metaHalaman({
+  judul: "Profil Desa Nanggewer",
+  deskripsi:
+    "Sejarah, visi misi, lambang, batas wilayah, luas, dan sarana Desa Nanggewer, Kecamatan Pagerageung, Kabupaten Tasikmalaya, Jawa Barat.",
+  jalur: "/profil",
+});
 
 const artiLambang = [
   ["Pintu air bendungan", "berwarna biru"],

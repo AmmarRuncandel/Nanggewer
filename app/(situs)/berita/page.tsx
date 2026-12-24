@@ -4,11 +4,14 @@ import { DaftarLiputan } from "@/components/situs/DaftarLiputan";
 import { JudulHalaman } from "@/components/situs/JudulHalaman";
 import { Kosong } from "@/components/situs/Kosong";
 import { ambil } from "@/lib/data/publik";
+import { metaHalaman } from "@/lib/situs";
 
-export const metadata: Metadata = {
-  title: "Berita",
-  description: "Kabar dan pengumuman dari Pemerintah Desa Nanggewer.",
-};
+export const metadata: Metadata = metaHalaman({
+  judul: "Berita Desa Nanggewer",
+  deskripsi:
+    "Kabar terbaru, kegiatan warga, dan pengumuman resmi Pemerintah Desa Nanggewer, Kecamatan Pagerageung, Kabupaten Tasikmalaya.",
+  jalur: "/berita",
+});
 
 export default async function HalamanBerita() {
   const [berita, liputan] = await Promise.all([ambil("berita"), ambil("liputan")]);

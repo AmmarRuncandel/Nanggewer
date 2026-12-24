@@ -11,6 +11,7 @@ const urutan: Partial<Record<Tabel, { kolom: string; naik: boolean }[]>> = {
   profil_desa: [{ kolom: "id", naik: true }],
   berita: [{ kolom: "tanggal", naik: false }, { kolom: "id", naik: false }],
   apbdes: [{ kolom: "tahun", naik: false }, { kolom: "urutan", naik: true }],
+  apbdes_tahun: [{ kolom: "tahun", naik: false }],
   pembangunan: [{ kolom: "tahun", naik: false }, { kolom: "id", naik: false }],
   produk_hukum: [{ kolom: "tanggal", naik: false }],
   liputan: [{ kolom: "tanggal", naik: false }],

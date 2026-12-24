@@ -4,11 +4,14 @@ import { DaftarProduk } from "@/components/situs/DaftarProduk";
 import { JudulHalaman } from "@/components/situs/JudulHalaman";
 import { Kosong } from "@/components/situs/Kosong";
 import { ambil } from "@/lib/data/publik";
+import { metaHalaman } from "@/lib/situs";
 
-export const metadata: Metadata = {
-  title: "UMKM",
-  description: "Olahan, hasil tani, dan budidaya warga Desa Nanggewer.",
-};
+export const metadata: Metadata = metaHalaman({
+  judul: "Produk UMKM Nanggewer",
+  deskripsi:
+    "Produk olahan, hasil tani, dan budidaya warga Desa Nanggewer, Pagerageung, Tasikmalaya, seperti gula aren, madu teuweul, dan kerupuk kulit.",
+  jalur: "/umkm",
+});
 
 export default async function HalamanUmkm() {
   const produk = await ambil("produk");
