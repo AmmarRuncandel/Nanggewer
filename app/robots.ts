@@ -5,7 +5,7 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
       userAgent: "*",
-      allow: "/",
+      allow: ["/", "/favicon.ico", "/desa/", "/aparatur/", "/contoh/"],
       // Panel admin dan endpoint internal tidak perlu diindeks.
       disallow: ["/nanggewer", "/api/"],
     },

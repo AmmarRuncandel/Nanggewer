@@ -37,6 +37,9 @@ export const urlPenuh = (jalur = "/") => `${URL_SITUS}${jalur.startsWith("/") ? 
 /** Mengubah data terstruktur menjadi isi <script type="application/ld+json"> yang aman. */
 export const jsonLd = (data: unknown) => ({ __html: JSON.stringify(data).replace(/</g, "\\u003c") });
 
+/** Gambar pratinjau tautan dan thumbnail: lambang desa, persegi. */
+export const GAMBAR_BAGIKAN = { url: "/desa/ikon-512.png", width: 512, height: 512, alt: "Lambang Desa Nanggewer" };
+
 /** Metadata satu halaman publik: judul, deskripsi, canonical, Open Graph, dan Twitter selaras. */
 export function metaHalaman({ judul, deskripsi, jalur }: { judul: string; deskripsi: string; jalur: string }): Metadata {
   const judulPenuh = `${judul} | Desa Nanggewer, Tasikmalaya`;
@@ -51,7 +54,8 @@ export function metaHalaman({ judul, deskripsi, jalur }: { judul: string; deskri
       url: jalur,
       title: judulPenuh,
       description: deskripsi,
+      images: [GAMBAR_BAGIKAN],
     },
-    twitter: { card: "summary_large_image", title: judulPenuh, description: deskripsi },
+    twitter: { card: "summary", title: judulPenuh, description: deskripsi, images: [GAMBAR_BAGIKAN.url] },
   };
 }

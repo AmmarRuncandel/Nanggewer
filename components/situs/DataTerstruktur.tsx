@@ -39,7 +39,7 @@ export function DataTerstruktur({ profil }: { profil: ProfilDesa }) {
         name: `Pemerintah ${profil.nama}`,
         alternateName: [`Pemdes ${profil.nama.replace(/^Desa\s+/i, "")}`, `Kantor ${profil.nama}`],
         url: urlPenuh("/"),
-        logo: urlPenuh("/desa/lambang.png"),
+        logo: urlPenuh("/desa/ikon-512.png"),
         image: urlPenuh("/opengraph-image"),
         email: profil.email || undefined,
         telephone: telepon,

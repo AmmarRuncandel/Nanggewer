@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Gabarito, Hanken_Grotesk } from "next/font/google";
 import { Gerak } from "@/components/ui/Gerak";
-import { DESKRIPSI_UTAMA, JUDUL_UTAMA, KATA_KUNCI, NAMA_SITUS, URL_SITUS } from "@/lib/situs";
+import { DESKRIPSI_UTAMA, GAMBAR_BAGIKAN, JUDUL_UTAMA, KATA_KUNCI, NAMA_SITUS, URL_SITUS } from "@/lib/situs";
 import "./globals.css";
 
 const gabarito = Gabarito({ subsets: ["latin"], variable: "--font-gabarito" });
@@ -32,8 +32,9 @@ export const metadata: Metadata = {
     url: "/",
     title: JUDUL_UTAMA,
     description: DESKRIPSI_UTAMA,
+    images: [GAMBAR_BAGIKAN],
   },
-  twitter: { card: "summary_large_image", title: JUDUL_UTAMA, description: DESKRIPSI_UTAMA },
+  twitter: { card: "summary", title: JUDUL_UTAMA, description: DESKRIPSI_UTAMA, images: [GAMBAR_BAGIKAN.url] },
   robots: {
     index: true,
     follow: true,
@@ -43,7 +44,16 @@ export const metadata: Metadata = {
     google: verifikasiGoogle || undefined,
     other: verifikasiBing ? { "msvalidate.01": verifikasiBing } : undefined,
   },
-  icons: { icon: "/desa/lambang.png", apple: "/desa/lambang.png" },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/desa/ikon-48.png", sizes: "48x48", type: "image/png" },
+      { url: "/desa/ikon-96.png", sizes: "96x96", type: "image/png" },
+      { url: "/desa/ikon-192.png", sizes: "192x192", type: "image/png" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: [{ url: "/desa/ikon-apple-180.png", sizes: "180x180", type: "image/png" }],
+  },
 };
 
 export const viewport: Viewport = { themeColor: "#f5f3e8" };
