@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Gabarito, Hanken_Grotesk } from "next/font/google";
 import { Gerak } from "@/components/ui/Gerak";
+import { StatusSinyal } from "@/components/ui/StatusSinyal";
 import { DESKRIPSI_UTAMA, GAMBAR_BAGIKAN, JUDUL_UTAMA, KATA_KUNCI, NAMA_SITUS, URL_SITUS } from "@/lib/situs";
 import "./globals.css";
 
@@ -65,6 +66,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="id" data-scroll-behavior="smooth" className={`${gabarito.variable} ${hanken.variable} antialiased`}>
       <body className="flex min-h-dvh flex-col">
         <Gerak>{children}</Gerak>
+        <StatusSinyal />
       </body>
     </html>
   );
