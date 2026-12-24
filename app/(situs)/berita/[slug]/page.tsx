@@ -6,7 +6,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ambil } from "@/lib/data/publik";
 import { tanggal } from "@/lib/format";
-import { jsonLd, URL_SITUS, urlPenuh } from "@/lib/situs";
+import { GAMBAR_BAGIKAN, jsonLd, URL_SITUS, urlPenuh } from "@/lib/situs";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -69,7 +69,7 @@ async function Isi({ params }: Props) {
           articleSection: b.kategori,
           inLanguage: "id-ID",
           mainEntityOfPage: urlPenuh(`/berita/${b.slug}`),
-          image: b.foto_url ? [b.foto_url.startsWith("/") ? urlPenuh(b.foto_url) : b.foto_url] : [urlPenuh("/opengraph-image")],
+          image: b.foto_url ? [b.foto_url.startsWith("/") ? urlPenuh(b.foto_url) : b.foto_url] : [urlPenuh(GAMBAR_BAGIKAN.url)],
           author: b.penulis ? { "@type": "Person", name: b.penulis } : { "@id": `${URL_SITUS}/#pemdes` },
           publisher: { "@id": `${URL_SITUS}/#pemdes` },
         })}

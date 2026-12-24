@@ -79,7 +79,7 @@ export function Kerangka({ nama, pratinjau, baru, children }: Props) {
 function Merek() {
   return (
     <span className="flex items-center gap-3">
-      <Image src="/desa/lambang.png" alt="" width={72} height={72} className="size-9 object-contain" />
+      <Image src="/desa/icon.png" alt="" width={72} height={72} className="size-9 object-contain" />
       <span className="font-judul text-lg font-semibold leading-tight">Admin Nanggewer</span>
     </span>
   );

@@ -53,7 +53,7 @@ export function KakiSitus({ profil, layananAktif = false }: { profil: ProfilDesa
     <footer className="bg-hutan text-tulang">
       <div className="wadah grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.5fr_0.9fr_0.9fr_1.5fr] lg:gap-8 xl:gap-10">
         <div className="flex items-start gap-4">
-          <Image src="/desa/lambang.png" alt="Lambang Desa Nanggewer" width={64} height={78} className="h-20 w-auto" />
+          <Image src="/desa/icon.png" alt="Lambang Desa Nanggewer" width={64} height={72} className="h-20 w-auto" />
           <div>
             <p className="font-judul text-xl font-semibold">{profil.nama}</p>
             <p className="mt-1 text-tulang/80">

@@ -172,7 +172,7 @@ function Kepala({ nama, kecamatan, layananAktif = false, jalur }: Props & { jalu
     >
       <div className="wadah flex h-16 items-center justify-between gap-4 md:h-18">
         <Link href="/" onClick={tutup} className="flex shrink-0 items-center gap-3 whitespace-nowrap">
-          <Image src="/desa/lambang.png" alt="" width={36} height={44} priority className="h-10 w-auto" />
+          <Image src="/desa/icon.png" alt="" width={36} height={40} priority className="h-10 w-auto" />
           <span className="leading-tight">
             <span className="block font-judul text-lg font-semibold">{nama}</span>
             <span className="block text-[0.8125rem] text-lumut">Kecamatan {kecamatan}</span>

@@ -1,5 +1,5 @@
 import type { ProfilDesa } from "@/lib/data/tipe";
-import { jsonLd, KATA_KUNCI, PETA_KANTOR, URL_SITUS, urlPenuh } from "@/lib/situs";
+import { GAMBAR_BAGIKAN, jsonLd, KATA_KUNCI, PETA_KANTOR, URL_SITUS, urlPenuh } from "@/lib/situs";
 
 /**
  * Data terstruktur schema.org untuk mesin pencari: situs, organisasi pemerintah
@@ -40,7 +40,7 @@ export function DataTerstruktur({ profil }: { profil: ProfilDesa }) {
         alternateName: [`Pemdes ${profil.nama.replace(/^Desa\s+/i, "")}`, `Kantor ${profil.nama}`],
         url: urlPenuh("/"),
         logo: urlPenuh("/desa/ikon-512.png"),
-        image: urlPenuh("/opengraph-image"),
+        image: urlPenuh(GAMBAR_BAGIKAN.url),
         email: profil.email || undefined,
         telephone: telepon,
         address: alamat,

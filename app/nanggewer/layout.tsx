@@ -72,7 +72,7 @@ function HalamanMasuk({ status }: { status: Tertahan }) {
       </div>
       <div className="grid place-items-center px-5 py-16">
         <div className="w-full max-w-sm">
-          <Image src="/desa/lambang.png" alt="" width={128} height={128} className="size-16 object-contain" />
+          <Image src="/desa/icon.png" alt="" width={128} height={128} className="size-16 object-contain" />
           <h1 className="mt-6 text-3xl text-hutan">{pesan[status].judul}</h1>
           <p className="mb-8 mt-2 text-lumut">{pesan[status].isi}</p>
           {status === "keluar" && <FormMasuk />}
