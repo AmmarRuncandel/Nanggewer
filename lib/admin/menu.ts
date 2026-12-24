@@ -108,8 +108,9 @@ export const daftarMenu: Menu[] = [
 
   /* ---------- Kabar dan anggaran ---------- */
   {
-    kunci: "berita", tabel: "berita", label: "Berita", satuan: "berita", grup: "Kabar dan anggaran", Ikon: Newspaper,
+    kunci: "berita", tabel: "berita", label: "Berita desa", satuan: "berita desa", grup: "Kabar dan anggaran", Ikon: Newspaper,
     kolom: ["judul", "kategori", "tanggal", "terbit"], cari: ["judul", "ringkasan"], saring: "kategori", urut: turun("tanggal"),
+    keterangan: "Berita resmi yang ditulis pemerintah desa. Tampil di halaman Berita, bagian Berita desa.",
     isian: [
       { nama: "judul", label: "Judul", tipe: "teks", wajib: true },
       { nama: "ringkasan", label: "Ringkasan", tipe: "paragraf", wajib: true, bantuan: "Satu atau dua kalimat untuk daftar berita." },
@@ -133,15 +134,15 @@ export const daftarMenu: Menu[] = [
     ],
   },
   {
-    kunci: "liputan", tabel: "liputan", label: "Liputan media", satuan: "liputan", grup: "Kabar dan anggaran", Ikon: Megaphone,
+    kunci: "liputan", tabel: "liputan", label: "Berita media", satuan: "berita media", grup: "Kabar dan anggaran", Ikon: Megaphone,
     kolom: ["judul", "media", "tanggal"], cari: ["judul", "media"], saring: "media", urut: turun("tanggal"),
-    keterangan: "Artikel media dan penelitian tentang desa, tampil di halaman Berita.",
+    keterangan: "Tulisan media luar tentang desa. Cukup isi sumber, tanggal, judul, sub judul, dan alamat artikelnya. Tampil di halaman Berita, bagian Berita media, dan pembacanya diarahkan ke artikel asli.",
     isian: [
-      { nama: "judul", label: "Judul artikel", tipe: "teks", wajib: true },
-      { nama: "media", label: "Nama media", tipe: "teks", wajib: true, separuh: true },
+      { nama: "media", label: "Sumber", tipe: "teks", wajib: true, separuh: true, bantuan: "Nama media, misalnya detikJabar." },
       { nama: "tanggal", label: "Tanggal terbit", tipe: "tanggal", wajib: true, separuh: true },
-      { nama: "tautan", label: "Alamat artikel", tipe: "tautan", wajib: true, bantuan: "Awali dengan https://" },
-      { nama: "ringkasan", label: "Ringkasan", tipe: "paragraf", wajib: true },
+      { nama: "judul", label: "Judul", tipe: "teks", wajib: true },
+      { nama: "ringkasan", label: "Sub judul", tipe: "teks", wajib: true, bantuan: "Satu kalimat tentang isi artikel." },
+      { nama: "tautan", label: "Link berita", tipe: "tautan", wajib: true, bantuan: "Salin alamat artikel asli, diawali https://" },
     ],
   },
   {

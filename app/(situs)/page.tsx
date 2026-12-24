@@ -1,4 +1,4 @@
-import { FileText, Landmark, MapPinned, MessageSquareText, Mountain, ReceiptText, Search, ShoppingBasket, Users } from "lucide-react";
+import { ArrowRight, Eye, FileText, Landmark, MapPinned, MessageSquareText, Mountain, ReceiptText, Scale, Search, Users } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -10,7 +10,7 @@ import { GambarProduk } from "@/components/situs/GambarProduk";
 import { GambarWisata } from "@/components/situs/GambarWisata";
 import { KartuBerita } from "@/components/situs/KartuBerita";
 import { ambil, ambilProfil } from "@/lib/data/publik";
-import { angka, nomorWa } from "@/lib/format";
+import { angka, nomorWa, tanggal } from "@/lib/format";
 import { DESKRIPSI_UTAMA, JUDUL_UTAMA, PETA_KANTOR } from "@/lib/situs";
 
 export const metadata: Metadata = {
@@ -29,12 +29,12 @@ const layanan = [
 const fiturPublik = [
   { href: "/transparansi", Ikon: Landmark, judul: "Transparansi APBDes", isi: "Anggaran dan realisasi desa" },
   { href: "/penduduk", Ikon: Users, judul: "Data penduduk", isi: "Statistik warga dan wilayah" },
+  { href: "/produk-hukum", Ikon: Scale, judul: "Produk hukum", isi: "Perdes, Perkades, dan SK desa" },
   { href: "/wisata", Ikon: Mountain, judul: "Wisata desa", isi: "Destinasi alam Nanggewer" },
-  { href: "/umkm", Ikon: ShoppingBasket, judul: "Produk UMKM", isi: "Olahan dan hasil tani warga" },
 ];
 
 export default async function Beranda() {
-  const [profil, dusun, aparatur, wisata, produk, berita, liputan] = await Promise.all([
+  const [profil, dusun, aparatur, wisata, produk, berita, liputan, hukum] = await Promise.all([
     ambilProfil(),
     ambil("dusun"),
     ambil("aparatur"),
@@ -42,6 +42,7 @@ export default async function Beranda() {
     ambil("produk"),
     ambil("berita"),
     ambil("liputan"),
+    ambil("produk_hukum"),
   ]);
 
   const kades = aparatur.find((a) => a.kelompok === "Kepala Desa");
@@ -53,6 +54,12 @@ export default async function Beranda() {
   const [utama, ...lainnya] = wisata.slice(0, 3);
   const barFitur = profil.layanan_warga_aktif ? layanan : fiturPublik;
   const waKantor = nomorWa(profil.whatsapp);
+  const hukumTerbaru = hukum.slice(0, 4);
+  const jumlahJenis = [
+    { label: "Peraturan Desa", n: hukum.filter((h) => h.jenis === "Peraturan Desa").length },
+    { label: "Peraturan Kepala Desa", n: hukum.filter((h) => h.jenis === "Peraturan Kepala Desa").length },
+    { label: "Keputusan Kepala Desa", n: hukum.filter((h) => h.jenis === "Keputusan Kepala Desa").length },
+  ];
 
   return (
     <>
@@ -120,6 +127,66 @@ export default async function Beranda() {
           </div>
         </section>
       )}
+
+      <section aria-labelledby="judul-hukum" className="bg-hutan py-18 text-tulang md:py-24">
+        <div className="wadah grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
+          <div>
+            <p className="flex items-center gap-2 font-medium text-padi">
+              <Scale aria-hidden className="size-5" />
+              Keterbukaan informasi
+            </p>
+            <h2 id="judul-hukum" className="judul-bagian mt-3 text-tulang">Produk hukum desa</h2>
+            <p className="mt-4 max-w-md text-lg text-tulang/80">
+              Peraturan dan keputusan yang ditetapkan Pemerintah {profil.nama} dapat dibaca dan diunduh oleh setiap warga.
+            </p>
+            {hukum.length > 0 && (
+              <dl className="mt-8 grid max-w-md grid-cols-3 gap-4">
+                {jumlahJenis.map((j) => (
+                  <div key={j.label}>
+                    <dt className="text-sm text-tulang/70">{j.label}</dt>
+                    <dd className="mt-1 font-judul text-3xl font-semibold text-padi">{angka(j.n)}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+            <Link href="/produk-hukum" className="tombol tombol-padi mt-8">
+              Lihat semua produk hukum
+              <ArrowRight aria-hidden className="size-5" />
+            </Link>
+          </div>
+          {hukumTerbaru.length > 0 ? (
+            <ul className="divide-y divide-tulang/15 border-y border-tulang/15">
+              {hukumTerbaru.map((h) => (
+                <li key={h.id} className="grid items-center gap-x-6 gap-y-3 py-5 sm:grid-cols-[1fr_auto]">
+                  <div className="min-w-0">
+                    <p className="text-sm font-medium text-padi">{h.jenis}</p>
+                    <h3 className="mt-0.5 text-xl">{h.judul}</h3>
+                    <p className="mt-1 text-tulang/70">
+                      {h.nomor}, ditetapkan <time dateTime={h.tanggal}>{tanggal(h.tanggal)}</time>
+                    </p>
+                  </div>
+                  {h.berkas_url && (
+                    <a
+                      href={h.berkas_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Lihat ${h.judul}`}
+                      className="tombol border border-tulang/30 text-tulang hover:bg-tulang/10"
+                    >
+                      <Eye aria-hidden className="size-5" />
+                      Lihat
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="self-center rounded-panel border border-tulang/20 p-6 text-tulang/80">
+              Dokumen peraturan akan tampil di sini setelah diunggah pemerintah desa. Untuk sementara, salinannya dapat ditanyakan langsung di kantor desa.
+            </p>
+          )}
+        </div>
+      </section>
 
       <section className="bg-pasir py-18 md:py-24">
         <div className="wadah grid gap-12 lg:grid-cols-[1fr_1.35fr] lg:gap-20">

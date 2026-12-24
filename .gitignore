@@ -43,3 +43,15 @@ next-env.d.ts
 
 # dokumen sumber desa: memuat NIK dan data pribadi warga, jangan diunggah
 /desa/
+
+# bahan kerja yang tidak dipakai situs (Vercel hanya membangun kode di atas)
+/docs/
+/Dokumen Kebutuhan Web Desa Nanggewer.pdf
+
+# editor, sistem operasi, dan log
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+*.log
+.claude/
