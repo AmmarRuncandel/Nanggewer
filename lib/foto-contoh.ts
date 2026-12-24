@@ -28,11 +28,13 @@ export const kreditFoto = {
   "ayam": { pembuat: "Kani Ronningen, U.S. Army", lisensi: "Domain publik", sumber: "https://commons.wikimedia.org/wiki/File:Chicken_farm_in_Iraq.JPG" },
 } as const;
 
-type Kunci = keyof typeof kreditFoto;
+export type Kunci = keyof typeof kreditFoto;
 const alamat = (k: Kunci) => `/contoh/${k}.webp`;
 
 const wisata: Record<Wisata["ilustrasi"], Kunci> = { bendungan: "cipatani", bukit: "paralayang", curug: "curug" };
 export const contohWisata = (w: Wisata) => alamat(wisata[w.ilustrasi]);
+/** Kunci foto contoh yang sedang tampil untuk wisata ini; null bila sudah memakai foto asli. */
+export const kunciWisata = (w: Wisata): Kunci | null => (w.foto_url ? null : wisata[w.ilustrasi]);
 
 const produk: [RegExp, Kunci][] = [
   [/teuweul|klanceng|trigona/i, "madu-teuweul"],
@@ -53,7 +55,10 @@ const produk: [RegExp, Kunci][] = [
   [/ayam/i, "ayam"],
   [/puyuh/i, "puyuh"],
 ];
+const cariKunciProduk = (p: Produk): Kunci | null => produk.find(([pola]) => pola.test(p.nama))?.[1] ?? null;
 export function contohProduk(p: Produk): string | null {
-  const kunci = produk.find(([pola]) => pola.test(p.nama))?.[1];
+  const kunci = cariKunciProduk(p);
   return kunci ? alamat(kunci) : null;
 }
+/** Kunci foto contoh yang sedang tampil untuk produk ini; null bila sudah memakai foto asli. */
+export const kunciProduk = (p: Produk): Kunci | null => (p.foto_url ? null : cariKunciProduk(p));

@@ -4,6 +4,7 @@ import { DaftarProduk } from "@/components/situs/DaftarProduk";
 import { JudulHalaman } from "@/components/situs/JudulHalaman";
 import { Kosong } from "@/components/situs/Kosong";
 import { ambil } from "@/lib/data/publik";
+import { kreditTerpakai } from "@/lib/kredit";
 import { metaHalaman } from "@/lib/situs";
 
 export const metadata: Metadata = metaHalaman({
@@ -29,7 +30,7 @@ export default async function HalamanUmkm() {
         {produk.some((p) => p.kategori === "Budidaya") && (
           <p className="mt-12 max-w-2xl text-lumut">Usaha budidaya dijalankan dengan tiga cara: mitra, maklun, dan mandiri.</p>
         )}
-        {produk.some((p) => !p.foto_url) && (
+        {(await kreditTerpakai()).length > 0 && produk.some((p) => !p.foto_url) && (
           <p className="mt-2 max-w-2xl text-lumut">
             Sebagian foto produk adalah ilustrasi, bukan barang dari Nanggewer. <Link href="/kredit-foto" className="tautan">Kredit foto</Link>
           </p>

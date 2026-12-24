@@ -45,7 +45,7 @@ const kolomTanpaLayanan = [
   },
 ] as const;
 
-export function KakiSitus({ profil, layananAktif = false }: { profil: ProfilDesa; layananAktif?: boolean }) {
+export function KakiSitus({ profil, layananAktif = false, adaKredit = false }: { profil: ProfilDesa; layananAktif?: boolean; adaKredit?: boolean }) {
   const wa = nomorWa(profil.whatsapp);
   const daftarKolom = layananAktif ? kolom : kolomTanpaLayanan;
 
@@ -100,7 +100,7 @@ export function KakiSitus({ profil, layananAktif = false }: { profil: ProfilDesa
       <div className="border-t border-tulang/15">
         <div className="wadah flex flex-wrap justify-between gap-x-6 py-4 text-sm text-tulang/70">
           <p className="py-1">Pemerintah {profil.nama}, 2026</p>
-          <Link href="/kredit-foto" className="py-1 hover:text-padi">Kredit foto</Link>
+          {adaKredit && <Link href="/kredit-foto" className="py-1 hover:text-padi">Kredit foto</Link>}
         </div>
       </div>
     </footer>

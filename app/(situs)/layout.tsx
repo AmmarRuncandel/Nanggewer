@@ -3,9 +3,10 @@ import { Bantuan } from "@/components/situs/Bantuan";
 import { DataTerstruktur } from "@/components/situs/DataTerstruktur";
 import { KakiSitus } from "@/components/situs/KakiSitus";
 import { KepalaSitus } from "@/components/situs/KepalaSitus";
+import { kreditTerpakai } from "@/lib/kredit";
 
 export default async function LayoutSitus({ children }: { children: React.ReactNode }) {
-  const [profil, faq] = await Promise.all([ambilProfil(), ambil("faq")]);
+  const [profil, faq, kredit] = await Promise.all([ambilProfil(), ambil("faq"), kreditTerpakai()]);
   const layananAktif = Boolean(profil.layanan_warga_aktif);
   const faqTampil = faq.filter((f) => {
     const mode = f.tampil_di ?? (f.tautan?.startsWith("/layanan") ? "layanan" : "keduanya");
@@ -22,7 +23,7 @@ export default async function LayoutSitus({ children }: { children: React.ReactN
       <main id="isi" className="flex-1">
         {children}
       </main>
-      <KakiSitus profil={profil} layananAktif={layananAktif} />
+      <KakiSitus profil={profil} layananAktif={layananAktif} adaKredit={kredit.length > 0} />
       {faqTampil.length > 0 && <Bantuan faq={faqTampil} />}
     </>
   );
